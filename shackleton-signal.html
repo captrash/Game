@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a single flight-director console column — telemetry strip, story readout, decision buttons. Deliberately dark-only (mission control at night). */
+/* Layout: a single flight-director console column — telemetry strip, story readout, decision buttons, case file. Deliberately dark-only (mission control at night). */
 :root {
   color-scheme: dark;
   --bg: #0a0f1c;
@@ -15,6 +15,7 @@
   --accent-ink: #1a1204;
   --good: #5fd39a;
   --bad: #ff6b6b;
+  --clue: #8fb8ff;
   --f-display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
   --f-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -33,27 +34,25 @@ body {
                     radial-gradient(1px 1px at 40% 60%, #ffffff14 50%, transparent 51%);
   background-size: 180px 180px, 240px 240px, 130px 130px;
 }
-.wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 18px; }
+.wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 18px; min-width: 0; }
 
 header { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
 .brand { font-family: var(--f-display); font-weight: 700; font-size: 1.6rem; letter-spacing: .04em; line-height: 1.1; text-transform: uppercase; }
 .brand small { display: block; font-family: var(--f-mono); font-weight: 400; font-size: .7rem; color: var(--accent); letter-spacing: .18em; }
-.hdr-btns { display: flex; gap: 8px; }
+.hdr-btns { display: flex; gap: 8px; align-items: center; }
+.found { font: 500 .72rem var(--f-mono); color: var(--muted); letter-spacing: .06em; }
 .ghost { font: 500 .78rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; background: none; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
 .ghost:hover, .ghost:focus-visible { color: var(--fg); border-color: var(--muted); outline: none; }
 
-.telemetry { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.telemetry { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .tm { background: var(--panel); padding: 8px 10px; min-width: 0; }
-.tm .k { font: 600 .62rem var(--f-mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
-.tm .v { font: 600 1.05rem var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tm .k { font: 600 .6rem var(--f-mono); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tm .v { font: 600 1rem var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tm .bar { height: 3px; background: var(--line); margin-top: 4px; border-radius: 2px; overflow: hidden; }
 .tm .bar i { display: block; height: 100%; background: var(--accent); transition: width .5s; }
 .tm.warn .v { color: var(--bad); }
 .tm.warn .bar i { background: var(--bad); }
-@media (max-width: 520px) {
-  .telemetry { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tm:nth-child(4), .tm:nth-child(5) { grid-column: span 1; }
-}
+@media (max-width: 560px) { .telemetry { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .chapter { font: 600 .72rem var(--f-mono); letter-spacing: .2em; color: var(--accent); text-transform: uppercase; display: flex; gap: 10px; align-items: center; }
 .chapter::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -64,12 +63,15 @@ header { display: flex; justify-content: space-between; align-items: end; gap: 1
 .chip { font: 600 .72rem var(--f-mono); padding: 2px 7px; border-radius: 3px; border: 1px solid currentColor; }
 .chip.up { color: var(--good); }
 .chip.down { color: var(--bad); }
+.chip.clue { color: var(--clue); }
 
 h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: .01em; }
 .story p { margin: 0 0 .9em; max-width: 65ch; }
 .story p:last-child { margin-bottom: 0; }
 .story em { color: var(--accent); font-style: normal; }
-.story .radio { font-family: var(--f-mono); font-size: .9rem; color: var(--muted); border: 1px dashed var(--line); padding: 10px 12px; border-radius: 4px; }
+.story .radio { font-family: var(--f-mono); font-size: .88rem; color: var(--muted); border: 1px dashed var(--line); padding: 10px 12px; border-radius: 4px; overflow-wrap: anywhere; }
+.story .twist { border: 1px solid var(--accent); border-radius: 6px; padding: 12px 14px; background: #ffb5470a; }
+.story .twist::before { content: "PLOT TWIST"; display: block; font: 700 .66rem var(--f-mono); letter-spacing: .2em; color: var(--accent); margin-bottom: 4px; }
 
 .choices { display: grid; gap: 10px; }
 .choice { text-align: left; width: 100%; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; font: 500 1rem/1.45 var(--f-body); cursor: pointer; display: grid; gap: 6px; transition: border-color .15s, transform .15s; }
@@ -81,11 +83,18 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.6rem, 5
 
 details.log { border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: .85rem; }
 details.log summary { cursor: pointer; font: 600 .72rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; }
-details.log ol { padding-left: 1.4em; margin: 10px 0 0; font-family: var(--f-mono); font-size: .78rem; }
+details.log ol, details.log ul { padding-left: 1.4em; margin: 10px 0 0; font-family: var(--f-mono); font-size: .78rem; }
+details.case summary { color: var(--clue); }
+details.case li { color: var(--fg); margin-bottom: 6px; }
 
 .grade { font: 700 4rem/1 var(--f-display); color: var(--accent); }
+.grade.f { color: var(--bad); }
 .scorecard { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
 .scorecard div { min-width: 0; }
+.endlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.endlist span { font: 500 .74rem var(--f-mono); padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+.endlist span.got { color: var(--fg); border-color: #ffb54766; }
+.endlist span.now { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
 .fade { animation: fade .45s ease both; }
 @keyframes fade { from { opacity: .3; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -96,280 +105,426 @@ details.log ol { padding-left: 1.4em; margin: 10px 0 0; font-family: var(--f-mon
   <header>
     <div class="brand"><small>FLIGHT DIRECTOR // TERMINAL 1</small>Shackleton Signal</div>
     <div class="hdr-btns">
+      <span class="found" id="found"></span>
       <button class="ghost" id="restart" type="button">New game</button>
     </div>
   </header>
   <div class="telemetry" id="tm"></div>
   <main id="screen" class="wrap" aria-live="polite"></main>
+  <details class="log case" id="casebox"><summary id="casesum">Case file</summary><ul id="case"></ul></details>
   <details class="log" id="logbox"><summary>Mission log</summary><ol id="log"></ol></details>
 </div>
 
 <script>
 (() => {
-const START = { f: 50, s: 60, c: 100, t: 2, l: 0 };
-const LABEL = { f: "Funding", s: "Support", c: "Crew", t: "Tech", l: "Lead" };
+// f funding $B · s support % · c crew % · t tech lvl · l lead days · r ULA relations · x hidden Crane influence
+const START = { f: 30, s: 60, c: 100, t: 2, l: 0, r: 0, x: 0 };
+const LABEL = { f: "Funding", s: "Support", c: "Crew", t: "Tech", l: "Lead", r: "ULA ties" };
 let S;
 
-const fresh = () => ({ ...START, flags: {}, scene: "intro", outcome: null, log: [], year: 2031 });
+const fresh = () => ({ ...START, flags: {}, clues: [], scene: "intro", outcome: null, log: [] });
 const has = f => !!S.flags[f];
+const any = (...fs) => fs.some(has);
 const leadTxt = d => d === 0 ? "even" : (d > 0 ? "+" : "−") + Math.abs(d) + "d";
+const relTxt = r => (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const cmdr = () => has("reyes") ? "Reyes" : has("okafor") ? "Okafor" : "Kowalski";
+const planet = () => has("mars") ? "Mars" : "Venus";
+const nClues = () => S.clues.length;
 
-// ---------- SCENES ----------
-// effects keys: f funding ($B), s support (%), c crew (%), t tech (lvl), l lead (days vs Coalition)
+// ================= SCENES =================
 const SC = {
 intro: {
-  ch: "Prologue · 2031", title: "The Signal",
+  ch: "Prologue · March 2031", title: "The Signal",
   text: () => `
-<p>At 03:12 Eastern, the Deep Space Network picks up something it shouldn't: a structured radio pulse coming from inside <em>Shackleton Crater</em>, at the Moon's south pole. It repeats every 11 hours, 6 minutes, and 40 seconds. Exactly.</p>
-<p class="radio">DSN GOLDSTONE &gt;&gt; 8.4 GHz · PRIME-SEQUENCE CARRIER · SOURCE: 89.9°S 0.0°E · NOT NATURAL</p>
-<p>Within 72 hours, 31 nations form the <em>Unified Lunar Authority</em> and announce a crewed landing "on behalf of all mankind." Washington isn't invited. Their booster is already stacked in French Guiana.</p>
+<p>At 03:12 Eastern, the Deep Space Network picks up something it shouldn't: a structured radio pulse coming from inside <em>Shackleton Crater</em>, at the Moon's south pole. It repeats every 11 hours, 6 minutes, and 40 seconds. Exactly 40,000 seconds.</p>
+<p class="radio">DSN GOLDSTONE &gt;&gt; 8.4 GHz · PRIME-SEQUENCE CARRIER · SOURCE 89.9°S 0.0°E · NOT NATURAL</p>
+<p>Within 72 hours, 31 nations form the <em>Unified Lunar Authority</em> and announce a crewed landing "on behalf of all mankind." Washington isn't invited. Their lander, Concordia, is already stacked in French Guiana.</p>
 <p>The President gives you, the newly appointed Flight Director, about thirty seconds in the Oval Office: <em>"I don't care what it is. We get there first."</em></p>
-<p>Your first call: how do you pay for a moonshot on a deadline?</p>`,
+<p>First problem: how do you pay for a moonshot on a deadline?</p>`,
   choices: [
-    { t: "Go to Congress for an emergency appropriation", tags: ["Big money", "Political cost"], fx: { f: 30, s: -10 }, out: "Congress passes the Lunar Emergency Act 61–39. The money is real. So are the cable news segments calling it a blank check.", next: "crew" },
-    { t: "Contract the private launch companies, fixed-price", tags: ["Faster", "Less control"], fx: { f: -10, t: 1, l: 20 }, out: "Three commercial providers sign on. Their rockets are already flying; your schedule jumps forward three weeks.", next: "crew" },
-    { t: "Livestream everything. Make it the whole country's mission", tags: ["Public support"], fx: { s: 20, f: 5 }, flag: "public", out: "The first broadcast from the Vehicle Assembly Building pulls 90 million viewers. Kids are making cardboard mission patches.", next: "crew" },
+    { t: `Go to Congress for an emergency appropriation`, tags: ["Big money", "Political cost"], fx: { f: 30, s: -10 }, out: `Congress passes the Lunar Emergency Act 61–39. The money is real. So are the cable segments calling it a blank check.`, next: "crew" },
+    { t: `Take Victor Crane's offer: Crane Orbital rockets at cost`, tags: ["Faster", "+Tech", "Strings attached?"], fx: { f: -5, t: 1, l: 20, x: 2 }, flag: "craneDeal", out: `Victor Crane, the richest man alive, shakes your hand on camera. "This is bigger than profit, Director." His rockets are already flying, and your schedule jumps forward three weeks.`, next: "crew" },
+    { t: `Livestream everything. Make it the whole country's mission`, tags: ["Public support"], fx: { s: 20, f: 5 }, flag: "public", out: `The first broadcast from the Vehicle Assembly Building pulls 90 million viewers. Kids are making cardboard mission patches.`, next: "crew" },
   ]
 },
 crew: {
   ch: "Act I · Selection", title: "Pick your commander",
-  text: () => `<p>You have one seat that matters: the commander who'll fly the lander into a permanently shadowed crater, at −230 °C, toward something nobody understands.</p><p>Three finalists are waiting in the hallway.</p>`,
+  text: () => `<p>You have one seat that matters: the commander who'll fly a lander into a permanently shadowed crater at −230 °C, toward something nobody understands.</p><p>Three finalists are waiting in the hallway.</p>`,
   choices: [
-    { t: "Col. Dana Reyes — test pilot, 4,000 hours, fearless", tags: ["Manual landing bonus"], flag: "reyes", fx: {}, out: "Reyes shakes your hand once and asks when she can see the lander. She's already annoyed it has an autopilot.", next: "rocket" },
-    { t: "Dr. Ife Okafor — radio astronomer who first decoded the pulse", tags: ["+Tech", "Understands the Signal"], flag: "okafor", fx: { t: 1 }, out: "Okafor brings a notebook full of math about the pulse timing. \"It's not a message,\" she says. \"It's an address.\"", next: "rocket" },
-    { t: "Sam Kowalski — ex-air traffic controller turned astronaut", tags: ["Calm under load", "+Crew"], flag: "kowalski", fx: { c: 10 }, out: "Kowalski worked twelve years of Center traffic before NASA. \"Sequencing two spacecraft into one crater? That's just a busy arrival push with worse radar.\"", next: "rocket" },
+    { t: `Col. Dana Reyes: test pilot, 4,000 hours, fearless`, tags: ["Manual flying bonus"], flag: "reyes", out: `Reyes shakes your hand once and asks when she can see the lander. She's already annoyed it has an autopilot.`, next: "hale" },
+    { t: `Dr. Ife Okafor: the radio astronomer who first decoded the pulse`, tags: ["+Tech", "Understands the Signal"], flag: "okafor", fx: { t: 1 }, out: `Okafor brings a notebook full of math about the pulse timing. "It's not a message," she says. "It's an address."`, next: "hale" },
+    { t: `Sam Kowalski: ex-air traffic controller turned astronaut`, tags: ["Calm under load", "+Crew"], flag: "kowalski", fx: { c: 10 }, out: `Kowalski spent twelve years working Center traffic before NASA. "Two spacecraft, one crater? That's a busy arrival push with worse radar."`, next: "hale" },
+  ]
+},
+hale: {
+  ch: "Act I · Day 3", title: "Your deputy",
+  text: () => `<p><em>Marcus Hale</em> has been at the agency for 22 years. He knows where every dollar goes and which senators to call. He's charming, tireless, and already has a plan for your first hundred days.</p><p>"You can't be in every meeting, Director. Let me run day-to-day operations. You focus on beating the ULA."</p>`,
+  choices: [
+    { t: `Hand Hale day-to-day operations`, tags: ["Efficient", "+Lead"], fx: { f: 5, l: 5, x: 1 }, flag: "haleOps", out: `Hale is brilliant at it. Meetings get shorter and contracts move faster. He asks for access to everything, and you give it to him.`, next: "rocket" },
+    { t: `Keep operations yourself. Hale handles Congress.`, tags: ["Slower", "+Support"], fx: { l: -5, s: 5 }, out: `It's slower, but you see every decision. Hale smiles and says he understands completely.`, next: "rocket" },
+    { t: `First, ask Hale for a full audit of every supplier`, tags: ["Cautious", "Lose time"], fx: { l: -5 }, out: `The audit comes back clean. Too clean: three suppliers the Inspector General flagged last year aren't in it.`, clue: `Hale's supplier audit left out three companies the Inspector General had flagged.`, next: "rocket" },
   ]
 },
 rocket: {
   ch: "Act I · Hardware", title: "How do you get there?",
-  text: () => `<p>Trans-lunar injection needs about 3.1 km/s on top of low Earth orbit. Engineering gives you three architectures, all signed in blood.</p>`,
+  text: () => `<p>Trans-lunar injection takes about 3.1 km/s on top of low Earth orbit. Engineering gives you three architectures.</p>`,
   choices: [
-    { t: "Fly the proven heavy booster now. It works today.", tags: ["Big lead", "Older tech"], fx: { l: 25 }, out: "You lock the configuration. Engineering grumbles about margins, but the calendar loves you.", next: "spy" },
-    { t: "Wait for the nuclear-thermal upper stage", tags: ["+2 Tech", "Lose time"], fx: { t: 2, l: -35, f: -5 }, flag: "nuclear", out: "Twice the efficiency of chemical engines. The ULA gains five weeks on you while you test it in the Nevada desert.", next: "spy" },
-    { t: "Build an orbital refueling depot first", tags: ["Pays off later", "Costly"], fx: { f: -15, t: 1, l: -10 }, flag: "depot", out: "It's expensive and nobody outside the program understands why it matters. You know: a gas station in orbit is how you get to the planets.", next: "spy" },
+    { t: () => `Fly the ${has("craneDeal") ? "Crane Orbital" : "proven"} heavy booster now`, tags: ["Big lead", "Older tech"], fx: { l: 25 }, out: `You lock the configuration. Engineering grumbles about margins, but the calendar loves you.`, next: "spy" },
+    { t: `Wait for the nuclear-thermal upper stage`, tags: ["+2 Tech", "Lose time"], fx: { t: 2, l: -30, f: -5 }, flag: "nuclear", out: `It's twice as efficient as a chemical engine. The ULA gains a month on you while you test it in the Nevada desert.`, next: "spy" },
+    { t: `Build an orbital refueling depot first`, tags: ["Pays off at the planets", "Costly"], fx: { f: -15, t: 1, l: -10 }, flag: "depot", out: `It's expensive, and nobody outside the program understands why it matters. You do: a gas station in orbit is how you get to the planets.`, next: "spy" },
   ]
 },
 spy: {
   ch: "Act I · Intelligence", title: "A knock on the embassy door",
-  text: () => `<p>A ULA propulsion engineer walks into the US Embassy in Brussels with a thumb drive: the full Concordia lander schedule, test failures and all.</p><p>Your counterintelligence liaison wants an answer in an hour.</p>`,
+  text: () => `<p>A ULA propulsion engineer walks into the US Embassy in Brussels with a thumb drive: the full Concordia schedule, plus <em>high-resolution terrain maps of the Shackleton landing zones</em> that nobody else has.</p><p>Your counterintelligence liaison wants an answer within the hour.</p>`,
   choices: [
-    { t: "Take the data", tags: ["Gain time", "Gamble"], risk: { base: .55, ok: { fx: { l: 25 }, out: "The schedule is gold. You re-sequence your tests around their weak points. Nobody finds out. Yet." }, bad: { fx: { l: 15, s: -20 }, out: "It leaks within a week. \"SPACE SPY SCANDAL.\" You keep the data, but you lose the moral high ground." } }, next: "launch" },
-    { t: "Refuse, and tell the ULA about the defector", tags: ["Honor", "+Support"], fx: { s: 10 }, flag: "honor", out: "The ULA director calls you personally to say thanks. It's the first friendly call between the programs.", next: "launch" },
-    { t: "Propose a joint space safety hotline instead", tags: ["Deconfliction", "Pays off later"], fx: { s: 5, l: -5 }, flag: "hotline", out: "Two spacecraft heading for the same crater with no coordination is a midair waiting to happen. The ULA agrees to a shared frequency and position reports.", next: "launch" },
+    { t: `Take the data`, tags: ["Gain time", "Leak risk"], flag: "planted", risk: { base: .55, ok: { fx: { l: 20 }, out: `The schedule is gold, and the terrain maps are gorgeous. You re-sequence your tests around Concordia's weak points.` }, bad: { fx: { l: 15, s: -20, r: -20 }, out: `It leaks within a week. "SPACE SPY SCANDAL." You keep the data but lose the moral high ground.` } }, next: "archive" },
+    { t: `Refuse, and tell the ULA about the defector`, tags: ["Honor", "+Support", "+ULA ties"], fx: { s: 10, r: 20 }, flag: "honor", out: `The ULA director calls you personally to say thanks. Strangely, she says they've never employed anyone by that name.`, clue: `The "defector" in Brussels never worked for the ULA. So who sent him?`, next: "archive" },
+    { t: `Propose a joint space safety hotline instead`, tags: ["Deconfliction", "Pays off later"], fx: { s: 5, l: -5, r: 15 }, flag: "hotline", out: `Two spacecraft headed for the same crater with no coordination is a midair waiting to happen. The ULA agrees to a shared frequency and position reports.`, next: "archive" },
+  ]
+},
+archive: {
+  ch: "Act I · A phone call", title: "The Apollo tapes",
+  text: () => `<p>An 89-year-old woman calls your private line. <em>Ruth Abernathy</em>, NASA archivist from 1968 to 2004.</p><p>"Director, you're not the first to hear it. Apollo 17 recorded that pulse in December 1972. The tapes were classified within a week. I kept copies." She wants to meet, alone.</p><p>Ten minutes later Hale is in your doorway. "I heard about the call. We get a hundred cranks a day. I'll have security handle her."</p>`,
+  choices: [
+    { t: `Meet Ruth secretly that night`, tags: ["Investigate"], fx: { t: 1 }, flag: ["apollo", "countdown"], out: `<div class="twist">In Ruth's kitchen, the reel-to-reel hisses. The 1972 pulse came every <em>14 hours, 26 minutes</em>. Now it's 11 hours, 6 minutes. The interval is shrinking, and the shrinking is speeding up. It's a <em>countdown</em>. Okafor's projection: zero in about three years.<br><br>Then Ruth slides over a 1973 memo. The official who classified the tapes was <em>Gordon Hale</em>. Marcus Hale's father.</div>`, clue: `Gordon Hale, Marcus Hale's father, buried the Apollo 17 tapes in 1973. Marcus tried to keep you away from Ruth.`, next: "launch" },
+    { t: `Let Hale handle it`, tags: ["Stay focused"], fx: { x: 1, l: 5 }, flag: "ruthGone", out: `Two weeks later you read Ruth Abernathy's obituary. Her house was broken into the week before she died. Police say nothing was taken, except some old boxes from the basement.`, next: "launch" },
+    { t: `Put Ruth on national TV with the tapes`, tags: ["+Support", "+ULA ties", "Loud"], fx: { s: 10, r: 10, x: 1 }, flag: ["apollo", "countdown"], out: `<div class="twist">Ruth goes on 60 Minutes. The world learns two things: the government hid the pulse for 59 years, and the pulse is a <em>countdown</em>. In 1972 it came every 14½ hours. Now it's 11. Zero is about three years away.</div>The race just got a deadline. Someone in your building is furious about the leak.`, next: "launch" },
   ]
 },
 launch: {
   ch: "Act II · Launch day", title: "Upper winds are marginal",
-  text: () => `<p>T-minus 40 minutes. Weather says jet stream shear at 38,000 feet is right at the limit. The ULA launched Concordia six hours ago.</p><p>Every console in the room is looking at you.</p>`,
+  text: () => `<p>T-minus 40 minutes. Weather says the wind shear at 38,000 feet is right at the limit. The ULA launched Concordia six hours ago.</p><p>Every console in the room is looking at you.</p>`,
   choices: [
-    { t: "\"Flight is GO.\" Launch now.", tags: ["Keep pace"], risk: { base: .6, ok: { fx: { l: 5, s: 5 }, out: "The booster punches through the shear with a shudder you feel in the floor. Staging nominal. Orbit achieved. The room exhales." }, bad: { fx: { c: -25, f: -10, l: -25, s: -10 }, out: "Max-Q. A strut lets go. The launch abort system fires and pulls the capsule clear. The crew is alive, bruised and shaken. The rocket is gone." }, badNext: "abort" }, next: "tli" },
-    { t: "Scrub 48 hours. Wait for the winds.", tags: ["Safe", "Lose time"], fx: { l: -12 }, out: "Painful, but the second attempt is textbook. You're behind, but you're flying.", next: "tli" },
+    { t: `"Flight is GO." Launch now.`, tags: ["Keep pace"], risk: { base: .58, ok: { fx: { l: 5, s: 5 }, out: `The booster punches through the shear with a shudder you feel in the floor. Staging is nominal. Orbit achieved. The room exhales.` }, bad: { fx: { c: -25, f: -10, l: -25, s: -10 }, out: `Max-Q. A strut lets go. The launch abort system fires and pulls the capsule clear. The crew is alive, bruised and shaken. The rocket is gone.`, next: "abort" } }, next: "tli" },
+    { t: `Scrub 48 hours and wait for the winds`, tags: ["Safe", "Lose time"], fx: { l: -12 }, out: `It hurts, but the second attempt is textbook. You're behind, but you're flying.`, next: "tli" },
   ]
 },
 abort: {
-  ch: "Act II · Recovery", title: "Picking up the pieces",
-  text: () => `<p>Your crew is in the Atlantic, bobbing in a capsule that did exactly what it was built for. The press is brutal. The backup booster is in the hangar.</p>`,
+  ch: "Act II · Recovery", title: "The failure board",
+  text: () => `<p>Your crew is bobbing in the Atlantic in a capsule that did exactly what it was built to do. Three days later, the failure board comes back with something nobody expected.</p><div class="twist">The strut bolts were machined <em>0.4 mm undersize</em>. That's not a defect, it's deliberate. The supplier is ${has("craneDeal") ? "a Crane Orbital subsidiary" : "a shell company registered in Delaware two months ago"}.</div>`,
   choices: [
-    { t: "Fly the backup in three weeks", tags: ["Fast", "Support hit"], fx: { s: -5, l: -5 }, out: "The backup stack rolls out under floodlights. Second time, it flies clean.", next: "tli" },
-    { t: "Take two months, fix the root cause", tags: ["+Tech", "+Crew", "Lose time"], fx: { t: 1, c: 15, l: -30 }, out: "The failure board finds a bad batch of struts. Fixing it makes everything safer, including whatever comes next.", next: "tli" },
+    { t: `Fly the backup booster in three weeks`, tags: ["Fast", "Support hit"], fx: { s: -5, l: -5 }, out: `The backup stack rolls out under floodlights, every bolt hand-measured. This time it flies clean.`, clue: `Launch failure was sabotage: undersized strut bolts from a newly created supplier.`, next: "tli" },
+    { t: `Take two months and audit every part`, tags: ["+Tech", "+Crew", "Lose time"], fx: { t: 1, c: 15, l: -30 }, out: `You find four more sabotaged parts. The approval signature on every one of those suppliers belongs to the same office: the Deputy Administrator's.`, clue: `Every sabotaged supplier was approved by the Deputy Administrator's office: Hale's.`, next: "tli" },
   ]
 },
 tli: {
-  ch: "Act II · Coast", title: "Day 2, 190,000 km out",
-  text: () => `<p>Your crew is coasting toward the Moon. Then Kowalski's console picks up Concordia's telemetry: they're on a nearly identical trajectory, <em>${S.l >= 0 ? "a few hours behind you" : "a few hours ahead of you"}</em>.</p><p>Both landers are targeting the same rim of the same crater.</p>`,
+  ch: "Act II · Coast", title: "Mayday from Concordia",
+  text: () => `<p>Day 2, 190,000 km out. Then the ${has("hotline") ? "shared safety channel" : "international emergency band"} erupts:</p>
+<p class="radio">MAYDAY MAYDAY MAYDAY · CONCORDIA · FIRE IN SERVICE MODULE · PRIMARY O₂ LOST · CREW OF THREE</p>
+<p>Concordia is 900 km away on a nearly identical trajectory. You have just enough fuel to reach them. It will cost you the race.</p>`,
   choices: [
-    { t: "Burn extra fuel for a faster arrival", tags: ["+Lead", "Low fuel margin"], fx: { l: 15 }, flag: "lowfuel", out: "The engine lights for 94 seconds. You'll arrive sooner, with less margin for the landing.", next: "landing" },
-    { t: "Stay on the flight plan", tags: ["Steady"], fx: { c: 5 }, out: "Discipline. The crew sleeps in shifts and checks the lander twice.", next: "landing" },
-    { t: "Hail the Concordia crew directly", tags: ["Diplomacy"], fx: { s: 5 }, flag: "contact", out: () => has("hotline") ? "On the shared safety frequency, the Concordia commander answers in English: \"Good to hear you, America. Let's not hit each other.\" You agree on separate landing zones." : "Static, then a cautious reply in French-accented English. They're surprised you called. It's a start.", next: "landing" },
+    { t: `Divert and rescue them`, tags: ["Lose the race?", "+ULA ties"], fx: { l: -30, r: 20 }, out: `"Houston, we're going after them." There's silence in Mission Control, then applause.`, next: "rescue" },
+    { t: `Talk them through fighting the fire by radio`, req: () => any("hotline", "kowalski", "okafor"), tags: () => ["Needs hotline or crew skill", has("kowalski") ? "Kowalski bonus" : "Tech-dependent"], risk: { base: () => .45 + S.t * .05 + (has("kowalski") ? .2 : 0), ok: { fx: { r: 25, s: 10 }, out: () => `${has("kowalski") ? "Kowalski walks them through it like a controller talking down a pilot with smoke in the cockpit: calm, one instruction at a time." : "Your crew talks them through isolating the fire, step by step."} The fire goes out. Both ships continue to the Moon.` }, bad: { fx: { r: 5, l: 25 }, flag: "ulaAborted", out: `They get the fire out, but not before losing too much oxygen. Concordia turns for home. You'll land alone.` } }, next: "landing" },
+    { t: `Stay on course and let Houston relay it`, tags: ["Win the race", "ULA will remember"], fx: { l: 25, r: -30, s: -5 }, flag: ["ulaAborted", "ignoredMayday"], out: `Houston relays the call. Concordia aborts and limps home on backup oxygen. The crew survives. They'll remember who didn't stop.`, next: "landing" },
+  ]
+},
+rescue: {
+  ch: "Act II · Rendezvous", title: "Docking with a burning ship",
+  text: () => `<p>Concordia is tumbling slowly, with smoke venting from a panel. Your crew needs to match its spin, dock, and pull three people through a hatch that was never designed to fit your ship.</p>`,
+  choices: [
+    { t: () => `${cmdr()} flies the docking by hand`, tags: () => [has("reyes") ? "Reyes bonus" : "Pilot skill"], risk: { base: () => .55 + S.t * .04 + (has("reyes") ? .2 : 0), ok: { fx: { r: 20, s: 15 }, out: `A perfect docking on the first try. Commander <em>Lucie Marchand</em> and her two crew float through, coughing and alive. Six people in a ship built for three.` }, bad: { fx: { c: -20, r: 15, s: 10 }, out: `The docking hits hard and buckles a hatch seal. Your flight engineer is burned pulling the last ULA astronaut through. Everyone lives, barely.` } }, flag: ["savedULA", "ulaAborted"], clue: `Marchand: "The valve that failed came from a supplier nobody had heard of. Someone wanted both of us dead."`, next: "landing" },
   ]
 },
 landing: {
-  ch: "Act II · Descent", title: "LIDAR dropout at 2,000 feet",
-  text: () => `<p>Powered descent into eternal shadow. At 2,000 feet the landing LIDAR starts returning garbage: the crater floor is coated in something that scatters the laser.</p><p>${has("lowfuel") ? "<em>Fuel: 58 seconds remaining.</em>" : "Fuel: 110 seconds remaining."}</p>`,
+  ch: "Act II · Descent", title: "Landing in the dark",
+  text: () => `<p>Powered descent into eternal shadow. At 2,000 feet the landing LIDAR starts returning garbage. The crater floor is coated in something that scatters the laser.</p>
+${has("planted") ? `<div class="twist">The terrain map from the Brussels "defector" shows a smooth landing zone dead ahead. Radar shows a <em>boulder field</em>. The map was fake, built to crash whoever trusted it.</div>` : ""}
+<p>Fuel: ${has("savedULA") ? "<em>70 seconds</em> (six people aboard)" : "110 seconds"}.</p>`,
   choices: [
-    { t: "Take manual control and fly it in", tags: () => [has("reyes") ? "Reyes bonus" : "Pilot skill"], risk: { base: () => .5 + (has("reyes") ? .3 : 0) - (has("lowfuel") ? .1 : 0), ok: { fx: { s: 10 }, out: () => (has("reyes") ? "Reyes" : "Your commander") + " flies it like a helicopter, nose up, picking a flat spot by floodlight. Contact light. Engine stop." }, bad: { fx: { c: -30 }, flag: "damaged", out: "Too fast, too far left. The lander hits hard and tilts eight degrees. The crew is hurt but alive. The ascent engine shows a fault." } }, next: "landed" },
-    { t: "Trust the autopilot to retarget on radar", tags: ["Tech-dependent"], risk: { base: () => .45 + S.t * .07 - (has("lowfuel") ? .1 : 0), ok: { fx: {}, out: "The computer switches to backup radar, throws out the bad data, and sets you down gently 300 meters from the target." }, bad: { fx: { c: -30 }, flag: "damaged", out: "The radar fixes on a crater wall. Hard landing. Injuries. The ascent engine shows a fault." } }, next: "landed" },
-    { t: "Abort to orbit and try again next pass", tags: ["Safe", "Lose time"], fx: { l: -20 }, out: "You climb back to orbit and wait two hours for the next window. The second try, with better lighting data, is smooth.", next: "landed" },
+    { t: `Take manual control and fly it in`, tags: () => [has("reyes") ? "Reyes bonus" : "Pilot skill"], risk: { base: () => .5 + (has("reyes") ? .3 : 0) - (has("planted") ? .1 : 0) - (has("savedULA") ? .05 : 0), ok: { fx: { s: 10 }, out: () => `${cmdr()} flies it in like a helicopter, nose up, picking a flat spot by floodlight. Contact light. Engine stop.` }, bad: { fx: { c: -30 }, flag: "damaged", out: `Too fast, too far left. The lander hits hard and tilts eight degrees. The crew is hurt but alive. The ascent engine shows a fault.` } }, next: "landed" },
+    { t: `Trust the autopilot to retarget on radar`, tags: ["Tech-dependent"], risk: { base: () => .45 + S.t * .07 - (has("planted") ? .15 : 0), ok: { out: `The computer switches to backup radar, throws out the bad data, and sets you down gently 300 meters from the target.` }, bad: { fx: { c: -30 }, flag: "damaged", out: `The radar locks onto a crater wall. Hard landing. Injuries. The ascent engine shows a fault.` } }, next: "landed" },
+    { t: `Abort to orbit and try the next pass`, tags: ["Safe", "Lose time"], fx: { l: -20 }, out: `You climb back to orbit and wait two hours for better lighting data. The second try is smooth.`, next: "landed" },
   ]
 },
 landed: {
-  ch: "Act II · Shackleton", title: () => S.l >= 0 ? "First boots in the crater" : "Second in the crater",
-  text: () => `<p>${S.l >= 0 ? `You beat the ULA by <em>${Math.max(1, Math.round(S.l / 2))} hours</em>. The first footprints at Shackleton are American. Back home, Times Square goes wild.` : `Concordia landed <em>${Math.max(1, Math.round(-S.l / 2))} hours</em> before you. Their flag is already planted on the rim. It stings.`}</p>
-<p>Then the helmet lights find it. Half-buried in the regolith is a black tetrahedron, perfectly smooth, about four meters tall. It pulses every 11 hours, 6 minutes, 40 seconds.</p>
-<p>When your commander touches it, it projects light onto the crater wall: a map of the inner solar system. <em>Two points glow</em>: a canyon system on Mars, and a spot in the clouds of Venus, 54 km above the surface.</p>
-<p>It isn't a destination. It's a signpost.</p>`,
+  ch: "Act II · Shackleton", title: "What's in the crater",
+  text: () => `<p>${has("savedULA") ? `Lucie Marchand steps down the ladder beside ${cmdr()}. Two flags, one footprint each. The photo will hang in every school on Earth.` : has("ulaAborted") ? `You're alone on the Moon. The first footprints at Shackleton are American.` : S.l >= 0 ? `You beat Concordia down by <em>${Math.max(1, Math.round(S.l / 2))} hours</em>. Their lander touches down 2 km away while you watch.` : `Concordia landed <em>${Math.max(1, Math.round(-S.l / 2))} hours</em> before you. Their flag is already on the rim.`}</p>
+<p>Then the helmet lights find it. Half-buried in the regolith is a black tetrahedron, perfectly smooth, about four meters tall.</p>
+<p>When ${cmdr()} touches it, it projects a map of the inner solar system onto the crater wall. <em>Two points glow</em>: a canyon system on Mars, and a spot in the clouds of Venus, 54 km above the surface.</p>
+${has("okafor") ? `<p>Okafor goes very still. "Do you hear that?" Nobody else does.</p>` : ""}`,
   choices: [
-    { t: "Claim the object for the United States", tags: ["+Support at home", "ULA angry"], fx: { s: 15 }, flag: "claimed", out: "The flag goes up beside the object. Congress is thrilled. The ULA recalls its ambassador.", next: () => has("damaged") ? "stranded" : "home" },
-    { t: "Share the full data with the ULA", tags: ["Cooperation"], fx: { s: -5, t: 1 }, flag: "shared", out: "You send everything, raw data included. Some senators call it treason. ULA scientists help decode the map twice as fast.", next: () => has("damaged") ? "stranded" : "home" },
-    { t: () => "Let Okafor study it longer before deciding", req: () => has("okafor"), tags: ["+2 Tech", "Okafor only"], fx: { t: 2, l: -5 }, flag: "decoded", out: "Okafor stays out on the surface for nine hours. She finds the pulse timing encodes orbital mechanics: the Mars and Venus sites are both waypoints, and each one holds a piece of something bigger.", next: () => has("damaged") ? "stranded" : "home" },
+    { t: `Claim the object for the United States`, tags: ["+Support at home", "ULA furious"], fx: { s: 15, r: -25 }, flag: "claimed", out: `The flag goes up beside the object. Congress is thrilled. The ULA recalls its ambassador.`, next: () => has("damaged") ? "stranded" : "mole" },
+    { t: `Share all the data with the ULA`, tags: ["Cooperation", "+Tech"], fx: { s: -5, t: 1, r: 25 }, flag: "shared", out: `You send everything, raw data included. Some senators call it treason. ULA scientists help decode the map twice as fast.`, next: () => has("damaged") ? "stranded" : "mole" },
+    { t: `Let Okafor listen to it`, req: () => has("okafor"), tags: ["+2 Tech", "Okafor only"], fx: { t: 2, l: -5 }, flag: "decoded", out: `<div class="twist">Okafor spends nine hours with her glove on the object. "It isn't transmitting <em>to</em> us. It's <em>listening for</em> us. The Moon is the key. Mars and Venus each hold a lock. When the countdown hits zero, the door closes for good."</div>`, next: () => has("damaged") ? "stranded" : "mole" },
   ]
 },
 stranded: {
   ch: "Act II · Contingency", title: "The ascent engine won't light",
-  text: () => `<p>The hard landing cracked a propellant line. Your crew has 60 hours of oxygen. Concordia is sitting 2 km away, fully fueled, with room for two extra people if they dump samples.</p>`,
+  text: () => `<p>The hard landing cracked a propellant line. Your crew has 60 hours of oxygen. ${has("savedULA") ? "With six people aboard, it's really 40." : ""}</p>`,
   choices: [
-    { t: "Ask the ULA crew for a ride home", tags: () => [(has("hotline") || has("contact") || has("honor")) ? "They trust you" : "Long shot"], risk: { base: () => (has("hotline") || has("contact") || has("honor")) ? .95 : .4, ok: { fx: { s: 10, c: 10 }, flag: "rescued", out: "Concordia's commander doesn't hesitate: \"We came for all mankind. That includes you.\" Your crew rides home in their lander. The photo of both crews together is on every front page." }, bad: { fx: { c: -10, s: -15 }, out: "The ULA stalls for 20 hours while their politicians argue. Your crew fixes the line themselves with tape and a spare valve. They make it, barely, with 4 hours of oxygen left." } }, next: "home" },
-    { t: "Have the crew jury-rig the propellant line", tags: ["Tech-dependent"], risk: { base: () => .45 + S.t * .08, ok: { fx: { s: 5 }, out: "A wrench, a spare valve and a lot of tape. The ascent engine lights. Mission Control erupts." }, bad: { fx: { c: -100 }, out: "The repair holds for eleven seconds." }, }, next: "home" },
+    { t: () => has("savedULA") ? `Marchand calls Toulouse: launch the ULA backup lander` : `Ask the ULA for help`, tags: () => [S.r >= 20 ? "They trust you" : "Long shot"], risk: { base: () => S.r >= 20 ? .92 : .35, ok: { fx: { s: 10, c: 10, r: 15 }, flag: "rescued", out: `The ULA launches its uncrewed backup lander in record time. "We came for all mankind," their director says. "That includes Americans."` }, bad: { fx: { c: -15, s: -15, r: -10 }, out: `The ULA stalls for 20 hours while its politicians argue. Your crew fixes the line with tape and a spare valve and launches with 4 hours of oxygen left.` } }, next: "mole" },
+    { t: `Have the crew jury-rig the propellant line`, tags: ["Tech-dependent", "Lethal if it fails"], risk: { base: () => .45 + S.t * .08, ok: { fx: { s: 5 }, out: `A wrench, a spare valve and a lot of tape. The ascent engine lights. Mission Control erupts.` }, bad: { fx: { c: -100 }, out: `The repair holds for eleven seconds.` } }, next: "mole" },
   ]
 },
-home: {
-  ch: "Interlude · 2032", title: "Splashdown and the bill",
-  text: () => `<p>The crew comes home to parades. Then you go back to Washington for the hard part: the House Science Committee wants to know what happens next and what it costs.</p>
-<p>Your public support of <em>${S.s}%</em> sets the tone of the hearing.</p>`,
+mole: {
+  ch: "Interlude · Summer 2032", title: "The leak",
+  text: () => `<p>Parades. Medals. Then an FBI liaison asks for ten minutes alone. Your internal engineering files have turned up on <em>Crane Orbital</em> servers.</p>
+<p>The same week, Victor Crane announces a private mission: <em>Crane Ascendant</em>, to "recover the alien technology for the benefit of all shareholders of humanity." His ship design looks a lot like yours.</p>
+<p>Your case file has <em>${nClues()} piece${nClues() === 1 ? "" : "s"} of evidence</em>. ${nClues() >= 2 ? "Laid side by side, they all point to one person." : "It's not enough to prove anything."}</p>`,
   choices: [
-    { t: "Testify: \"The Moon was the signpost. We follow it.\"", tags: ["Funding scales with support"], fx: () => ({ f: Math.round(S.s / 2) }), out: () => `Congress appropriates $${Math.round(S.s / 2)}B for the next phase. ${S.s > 60 ? "The vote isn't close." : "It squeaks through by three votes."}`, next: "fork" },
+    { t: `Arrest Marcus Hale on live television`, req: () => nClues() >= 2, tags: ["Evidence: 2+", "+Support"], fx: { s: 10, x: -2 }, flag: "haleCaught", out: `<div class="twist">Hale is walked out in handcuffs. In the interview room he laughs: "Victor's family has been waiting for this since 1972. My father and his father buried those tapes <em>together</em>. Crane Orbital was built to be ready the day the pulse came back."</div>`, next: "election" },
+    { t: `Confront Hale privately and turn him`, req: () => nClues() >= 2, tags: ["Evidence: 2+", "Double agent"], fx: { x: -1 }, flag: ["haleCaught", "doubleagent"], out: `<div class="twist">Hale folds in ten minutes. His family and the Cranes buried the Apollo tapes together in 1973, and Crane Orbital was built for the day the pulse returned. From now on, every message Hale sends to Victor Crane is written by you.</div>`, next: "election" },
+    { t: `Lock down all data and keep watching`, req: () => nClues() < 2, tags: ["Costly"], fx: { f: -10, l: -10 }, out: `The leaks slow down. Morale suffers. Whoever it is is still inside.`, next: "election" },
+    { t: `Fire Hale on a hunch`, req: () => nClues() < 2, tags: ["Gamble", "Support hit"], fx: { s: -15 }, flag: "haleCaught", out: `Congress is outraged: 22 years of service, fired without cause. But the leaks stop the same day. Your hunch was right, and you can't prove it.`, next: "election" },
+    { t: `Do nothing for now`, req: () => nClues() < 2, tags: ["Risky"], fx: { x: 2, l: -15 }, out: `The leaks continue. Crane's engineers seem to know your next design before you finish it.`, next: "election" },
+  ]
+},
+election: {
+  ch: "Interlude · Nov 2032", title: "A new President",
+  text: () => `<p><em>Harlan Voss</em> wins the election. In his first week he calls you in.</p><p>"Whatever's out there is a weapon or a power source. Either way, it's ours. Your next ship carries a Space Force detachment and a kinetic defense system."</p>
+${S.x >= 2 ? `<div class="twist">Campaign finance records leak the next morning. Voss's largest donor, through six shell PACs, was <em>Victor Crane</em>.</div>` : ""}`,
+  choices: [
+    { t: `Accept the weapons`, tags: ["+Funding", "ULA ties crater"], fx: { f: 25, r: -35 }, flag: "military", out: `The defense budget opens like a faucet. Overseas, the ULA starts drafting rules of engagement.`, next: "hearing" },
+    { t: `Refuse, and threaten to resign publicly`, tags: () => [`Odds scale with support (${S.s}%)`], risk: { base: () => S.s / 100 + .1, ok: { fx: { s: 10, r: 10 }, out: `Seventy percent of Americans side with you. Voss backs down on a Friday night and calls it "a pause."` }, bad: { flag: "fired", out: `Voss accepts your resignation before you finish the press conference.`, next: "ending" } }, next: "hearing" },
+    { t: `Negotiate "defensive systems only"`, tags: ["Compromise"], fx: { f: 10, r: -10, s: -5 }, out: `Point-defense lasers for micrometeorites, officially. Everyone knows what they could do.`, next: "hearing" },
+  ]
+},
+hearing: {
+  ch: "Interlude · Jan 2033", title: "The bill comes due",
+  text: () => `<p>The House Science Committee wants to know what's next and what it costs. Your public support of <em>${S.s}%</em> will set the tone of the hearing.</p>${has("countdown") ? `<p>Okafor's countdown projection is on the screen behind you: <em>about 22 months to zero</em>.</p>` : ""}`,
+  choices: [
+    { t: `Testify: "The Moon was the signpost. We follow it."`, tags: ["Funding scales with support"], fx: () => ({ f: Math.round(S.s / 2) }), out: () => `Congress appropriates $${Math.round(S.s / 2)}B for the next phase. ${S.s > 60 ? "The vote isn't close." : "It squeaks through by three votes."}`, next: "fork" },
   ]
 },
 fork: {
   ch: "Act III · 2033", title: "Mars or Venus?",
-  text: () => `<p>Okafor's team${has("shared") ? ", working with ULA scientists," : ""} has confirmed both sites are real targets. You can only fund one crewed mission this decade. The ULA has already announced theirs: <em>Mars</em>.</p>
-<p><strong>Mars, Noctis Labyrinthus.</strong> A canyon maze with a cave mouth that matches the projection. A 7-month transit, radiation, dust storms, and up to 22 minutes of light delay. You'll race the ULA head to head.</p>
-<p><strong>Venus, the cloud deck at 54 km.</strong> At that altitude the pressure is about 1 atmosphere and the temperature is about 30 °C, the most Earth-like place off Earth. Something up there is floating. Sulfuric acid clouds, winds that circle the planet in 4 days, and nobody has ever tried it. No competition.</p>`,
+  text: () => `<p>You can fund one crewed mission before the countdown ends.</p>
+<p><strong>Mars: Noctis Labyrinthus.</strong> A canyon maze with a cave mouth that matches the projection. A 7-month transit, radiation, dust storms, and up to 22 minutes of light delay. The ULA is going to Mars too.</p>
+<p><strong>Venus: the cloud deck at 54 km.</strong> At that altitude it's about 1 atmosphere and 30 °C, the most Earth-like place off Earth. Something up there is floating. There are sulfuric acid clouds and winds that circle the planet every 4 days. Nobody has ever tried it.</p>
+${has("doubleagent") ? `<p>Hale is ready to send Crane whatever destination you dictate.</p>` : `<p>Whichever you pick, expect Crane Ascendant to follow.</p>`}`,
   choices: [
-    { t: "MARS — beat them on their own ground", tags: ["Head-to-head race"], fx: {}, flag: "mars", out: "\"We didn't go to the Moon to come in second at Mars.\" The mission is named ARES PATHWAY.", next: "m1" },
-    { t: "VENUS — go where no one is looking", tags: ["Exotic risk", "No competition"], fx: { l: 30 }, flag: "venus", out: "The press calls it crazy. You call it CLOUDBREAK. Engineers start learning a lot about airship chemistry.", next: "v1" },
+    { t: `MARS: beat them on their own ground`, tags: ["Head-to-head race"], flag: "mars", out: () => `"We didn't go to the Moon to come in second at Mars." The mission is named ARES PATHWAY.${has("doubleagent") ? " Hale tells Crane you're going to Venus. Crane Ascendant launches for Venus." : ""}`, next: () => { if (has("doubleagent")) S.flags.craneFooled = true; return "m1"; } },
+    { t: `VENUS: go where no one is looking`, tags: ["Exotic risk", "No ULA race"], fx: { l: 30 }, flag: "venus", out: () => `The press calls it crazy. You call it CLOUDBREAK.${has("doubleagent") ? " Hale tells Crane you're going to Mars. Crane Ascendant launches for Mars." : ""}`, next: () => { if (has("doubleagent")) S.flags.craneFooled = true; return "v1"; } },
   ]
 },
 
-// ---------- MARS ----------
+// ================= MARS =================
 m1: {
   ch: "Mars · Transit plan", title: "Seven months is a long time",
-  text: () => `<p>A standard Hohmann transfer takes about 7 months. Galactic cosmic radiation adds up the whole way. The ULA departs in the same window.</p>`,
+  text: () => `<p>A standard Hohmann transfer takes about 7 months, with cosmic radiation adding up the whole way. ${has("ulaAborted") ? "The ULA, still rebuilding after Concordia, departs one window late." : "The ULA departs in the same window."}</p>`,
   choices: [
-    { t: "Fast transit: 4 months on nuclear-thermal", req: () => has("nuclear") || has("depot"), tags: ["Needs nuclear or depot", "+Lead", "+Crew"], fx: { l: 40, c: 10, f: -10 }, out: () => has("depot") ? "Your orbital depot fuels the ship to the brim. Four months to Mars. The ULA is still loading cargo." : "The nuclear stage you tested in Nevada pays off. Four months to Mars.", next: "m2" },
-    { t: "Standard 7-month transfer", tags: ["Reliable"], fx: { f: -15 }, out: "Proven and predictable. The ship departs the same week as the ULA's.", next: "m2" },
-    { t: "Cheap free-return trajectory with a Venus flyby", tags: ["Save money", "Slower"], fx: { f: 5, l: -25, t: 1 }, out: "The long way around. You swing past Venus at 6,000 km and get spectacular data on the cloud site as a bonus.", next: "m2" },
+    { t: `Fast transit: 4 months`, req: () => any("nuclear", "depot"), tags: ["Needs nuclear or depot", "+Lead", "+Crew"], fx: { l: 40, c: 10, f: -10 }, out: () => has("depot") ? `Your orbital depot fills the ship to the brim. Four months to Mars.` : `The nuclear stage you tested in Nevada pays off. Four months to Mars.`, next: "m2" },
+    { t: `Standard 7-month transfer`, tags: ["Reliable"], fx: { f: -15 }, out: `Proven and predictable. The ship departs on schedule.`, next: "m2" },
+    { t: `Cheap free-return trajectory with a Venus flyby`, tags: ["Save money", "Slower", "+Tech"], fx: { f: 5, l: -25, t: 1 }, out: `The long way around. You swing past Venus at 6,000 km and photograph something in the clouds that shouldn't be there.`, next: "m2" },
   ]
 },
 m2: {
-  ch: "Mars · Deep space", title: "Solar particle event",
-  text: () => `<p>Month three. The Sun fires an X-class flare straight down your trajectory. Protons arrive in 40 minutes. The crew is mid-repair on a failing CO₂ scrubber.</p>`,
+  ch: "Mars · Month 3", title: "Solar particle event",
+  text: () => `<p>The Sun fires an X-class flare straight down your trajectory. Protons arrive in 40 minutes. The crew is in the middle of repairing a failing CO₂ scrubber.</p>`,
   choices: [
-    { t: "Everyone into the water-walled storm shelter", tags: ["Safe", "Scrubber stays broken"], fx: { c: -10 }, out: "Twenty hours crammed inside the water tanks. The scrubber is still broken when they come out, and CO₂ headaches set in before it's fixed.", next: "m3" },
-    { t: "Finish the repair fast, then shelter", tags: ["Risky"], risk: { base: () => .5 + S.t * .05 + (has("kowalski") ? .2 : 0), ok: { fx: { c: 5, s: 5 }, out: () => (has("kowalski") ? "Kowalski runs the repair like a sequence on a busy approach: every step called, every handoff clean. " : "") + "Done with 6 minutes to spare." }, bad: { fx: { c: -35 }, out: "They get caught in the open by the first wave. Two crew members get serious radiation doses." } }, next: "m3" },
+    { t: `Everyone into the water-walled storm shelter`, tags: ["Safe-ish"], fx: { c: -10 }, out: `Twenty hours crammed between the water tanks. The scrubber is still broken when they come out, and the CO₂ headaches start.`, next: "m3" },
+    { t: `Finish the repair fast, then shelter`, tags: () => ["Risky", has("kowalski") ? "Kowalski bonus" : ""].filter(Boolean), risk: { base: () => .5 + S.t * .05 + (has("kowalski") ? .2 : 0), ok: { fx: { c: 5, s: 5 }, out: () => `${has("kowalski") ? "Kowalski runs the repair like a busy approach sequence: every step called, every handoff clean. " : ""}Done with 6 minutes to spare.` }, bad: { fx: { c: -35 }, out: `They get caught in the open by the first wave. Two crew members take serious radiation doses.` } }, next: "m3" },
   ]
 },
 m3: {
-  ch: "Mars · Arrival", title: () => S.l >= 0 ? "A dust storm, and you're first in orbit" : "A dust storm, and the ULA is already in orbit",
-  text: () => `<p>A regional dust storm is building over Noctis Labyrinthus. ${S.l >= 0 ? "The ULA ship arrives in orbit 3 days behind you." : "The ULA ship has been in orbit for days."} Both landers want the same narrow canyon floor, and there's no ground radar on Mars.</p>`,
+  ch: "Mars · Month 5", title: "The ship is listening",
+  text: () => `<p>At 02:00 ship time, the navigation computer starts receiving data on the beacon frequency, from the Moon object, 80 million km behind you.</p><p>It quietly rewrites your landing target <em>40 km deeper into the canyon maze</em>.</p>`,
   choices: [
-    { t: "Land now, before the storm closes in", tags: ["Fast"], risk: { base: () => .4 + S.t * .07, ok: { fx: { l: 15, s: 10 }, out: "You land in winds gusting to 60 knots, with brown sky in every direction. You're down." }, bad: { fx: { c: -40, l: 5 }, out: "A gust spins the lander on final. You're down, but the habitat is breached and the crew loses most of their spares." } }, next: "m4" },
-    { t: "Wait in orbit until the storm clears", tags: ["Safe", "Lose time"], fx: { l: -25, c: -5 }, out: "Three weeks in orbit. Cramped, bored, safe. The storm clears and you land in perfect conditions.", next: "m4" },
-    { t: "Coordinate a landing sequence with the ULA", req: () => has("hotline") || has("contact") || has("kowalski") || has("rescued"), tags: ["Needs trust or Kowalski", "Best of both"], fx: { l: 5, c: 10, s: 15 }, flag: "jointmars", out: () => (has("kowalski") ? "Kowalski sets it up like a traffic management initiative: a metering point, a time slot for each ship, 20-minute spacing. " : "Using the safety channel, the two ships agree on landing slots. ") + "Both landers come in through a gap in the storm, one after the other. No conflict, no damage.", next: "m4" },
+    { t: `Let the beacon guide you`, tags: ["Trust it", "Better landing odds"], fx: { t: 1 }, flag: "guided", out: () => `"If it wanted to hurt us, it's had fifty years of chances," ${cmdr()} says.`, next: () => has("haleCaught") ? "m4" : "sab" },
+    { t: `Firewall the computer and keep your own target`, tags: ["Control"], fx: { c: 5 }, out: `Engineering isolates the nav system. The crew sleeps better.`, next: () => has("haleCaught") ? "m4" : "sab" },
+    { t: `Have Okafor decode the transmission`, req: () => any("okafor", "decoded"), tags: ["+2 Tech", "Okafor"], fx: { t: 2 }, flag: ["guided", "decoded"], out: `It's not a hack, it's directions. And repeated over and over is one word Okafor recognizes from the Apollo tapes. She thinks it means <em>"together."</em>`, next: () => has("haleCaught") ? "m4" : "sab" },
   ]
 },
 m4: {
-  ch: "Mars · The cave", title: "The second chamber",
-  text: () => `<p>Two hundred meters into the cave, the walls turn smooth. In the dark is a chamber, and in the chamber is another tetrahedron, twice the size of the one on the Moon.</p>
-<p>${has("decoded") ? "Okafor's math was right. The Moon object was a key. This is the lock. " : ""}It's waiting for something. A recess in its face fits a human hand.</p>`,
+  ch: "Mars · Arrival", title: "A dust storm and a crowded sky",
+  text: () => `<p>A regional dust storm is building over Noctis Labyrinthus. ${has("ulaAborted") ? "The ULA ship is three weeks behind you." : "The ULA ship, Concordia II, reached orbit two days before you."} ${has("military") ? "Your Space Force officer reports Concordia II has painted you with targeting radar. Or is it just weather radar?" : ""}</p><p>Both landers want the same narrow canyon floor. There's no ground radar on Mars.</p>`,
   choices: [
-    { t: "Activate it", tags: ["Unknown"], flag: "activate", fx: {}, next: "ending" },
-    { t: "Seal the chamber and study it from a distance", tags: ["Cautious"], flag: "seal", fx: {}, next: "ending" },
-    { t: "Wait for the ULA crew and do it together", tags: ["Unity"], flag: "together", fx: {}, next: "ending" },
+    { t: `Land now, before the storm closes in`, tags: () => ["Fast", has("guided") ? "Beacon-guided" : "Tech-dependent"], risk: { base: () => .4 + S.t * .06 + (has("guided") ? .15 : 0), ok: { fx: { l: 15, s: 10 }, out: `You land in winds gusting to 60 knots under a brown sky. You're down.` }, bad: { fx: { c: -40, l: 5 }, out: `A gust spins the lander on final. You're down, but the habitat is breached and most of the spares are lost.` } }, next: "m5" },
+    { t: `Wait in orbit until the storm clears`, tags: ["Safe", "Lose time"], fx: { l: -25, c: -5 }, out: `Three weeks in orbit: cramped, bored, safe. The storm clears and you land in perfect conditions.`, next: "m5" },
+    { t: `Set up a shared landing sequence with the ULA`, req: () => S.r >= 10 || any("kowalski", "savedULA"), tags: ["Needs trust or Kowalski", "Best outcome"], fx: { l: 5, c: 10, s: 15, r: 15 }, flag: "jointmars", out: () => `${has("kowalski") ? "Kowalski sets it up like a traffic management initiative: one metering fix, a time slot for each ship, 20-minute spacing. " : "On the safety channel, the two ships agree on landing slots. "}Both landers come through a gap in the storm, one after the other.`, next: "m5" },
+    { t: `Order the ULA to clear the landing zone, weapons armed`, req: () => has("military"), tags: ["Military", "Dangerous"], risk: { base: .5, ok: { fx: { l: 30, r: -40, s: 5 }, out: `After 40 tense minutes, Concordia II backs off. You land first. Nobody on either ship will forget this.` }, bad: { fx: { r: -80 }, flag: "incident", out: `Someone on one of the ships misreads a radar lock. A kinetic interceptor fires.`, next: "ending" } }, next: "m5" },
+  ]
+},
+m5: {
+  ch: "Mars · The cave", title: "Who built the beacons",
+  text: () => `<p>Two hundred meters into the cave, the walls turn smooth and covered in carvings, millions of years old.</p>
+<div class="twist">The carvings show a <em>blue planet with oceans</em>, second from the Sun. Venus. Seven hundred million years ago it was habitable, until a runaway greenhouse boiled it. Its people built cities in the clouds as a last refuge, then fled to Mars. Then Mars died too.<br><br>They left a lighthouse on the Moon for whoever came next, with a countdown, because their machines can't keep running forever.</div>
+<p>Further in, a sealed door hums. Behind it is the chamber.</p>`,
+  choices: [
+    { t: `Document everything and send it home`, tags: ["+Tech", "+Support"], fx: { t: 1, s: 10 }, out: `The images reach Earth 14 minutes later. Every news network on the planet cuts in.`, next: () => has("craneFooled") ? "m7" : "m6" },
+    { t: `Invite the ULA crew in to see it`, tags: ["+ULA ties"], fx: { r: 20 }, out: () => `Marchand${has("savedULA") ? ", who owes you her life," : ""} stands in front of the carvings for a long time. "They were us," she says. "Just earlier."`, next: () => has("craneFooled") ? "m7" : "m6" },
+    { t: `Classify it. Nobody sees this yet.`, tags: ["Control", "ULA suspicious"], fx: { r: -15 }, flag: "classified", out: `The feed goes dark. On Earth, the silence frightens people more than anything you could have shown them.`, next: () => has("craneFooled") ? "m7" : "m6" },
+  ]
+},
+m6: {
+  ch: "Mars · Uninvited", title: "Crane Ascendant",
+  text: () => `<p>A landing plume, 3 km away. <em>Crane Ascendant</em> has arrived with six robotic excavators and no crew.</p><p>Victor Crane's face fills your screen, on a 14-minute delay: "Director, let's be adults. My machines cut the core out, and you and your crew retire very rich. Or stand aside. Those machines don't stop for people."</p>`,
+  choices: [
+    { t: `Shut the robots down with Hale's access codes`, req: () => has("doubleagent"), tags: ["Double agent payoff"], fx: { s: 10 }, out: `Hale's codes still work. The six excavators turn around, walk in a neat line to the canyon edge, and keep walking.`, next: "m7" },
+    { t: `Blow the cave entrance shut behind you`, tags: ["Tech-dependent", "Dangerous"], risk: { base: .4, ok: { fx: { c: -10 }, out: `The charges bring down 4,000 tons of rock. The robots can't get in. Now you'll need a way out, but that's tomorrow's problem.` }, bad: { flag: "craneWon", out: `The blast is short. The excavators clear the rubble in six hours and cut the core loose while your crew watches.`, next: "ending" } }, next: "m7" },
+    { t: `Stand with the ULA crew in the cave mouth`, req: () => S.r >= 20 || has("savedULA"), tags: ["Needs ULA trust"], fx: { r: 15, s: 10 }, out: `Crane's lawyers won't let his robots go near citizens of 32 nations on live television. The excavators power down.`, next: "m7" },
+    { t: `Take Crane's deal`, tags: ["Sell out"], flag: "sold", out: `You give the order to stand aside.`, next: "ending" },
+  ]
+},
+m7: {
+  ch: "Mars · The chamber", title: "The lock",
+  text: () => `<p>The door opens onto a hall the size of a cathedral. In the center is a tetrahedron twice the size of the Moon object. The countdown pulses across its surface, nearly at zero.</p>
+${has("craneFooled") ? `<p>Somewhere near Venus, Crane Ascendant is scanning empty clouds.</p>` : ""}
+<p>A recess in its face is shaped for a human hand. ${has("decoded") ? "Okafor says the lock wants <em>more than one</em> hand." : ""}</p>`,
+  choices: [
+    { t: () => `${cmdr()} activates it alone`, tags: ["America first"], flag: "activate", next: "ending" },
+    { t: `Seal the chamber and study it from a distance`, tags: ["Cautious"], flag: "seal", next: "ending" },
+    { t: `Bring the ULA crew in and do it together`, tags: () => [S.r >= 20 ? "They're ready" : "Will they come?"], flag: "together", next: "ending" },
   ]
 },
 
-// ---------- VENUS ----------
+// ================= SABOTEUR (both planets) =================
+sab: {
+  ch: () => `${planet()} · Something's wrong`, title: "Someone aboard is a plant",
+  text: () => `<p>${has("mars") ? "Cabin oxygen is dropping 2% a day, and there's no leak." : "Two balloon cells have been cut from the inside."} The logs point to flight engineer <em>Ty Brennan</em>, who was added to the crew late, on Marcus Hale's recommendation.</p><div class="twist">Hale was never caught. Brennan has been sending your position to Crane Orbital on a hidden channel.</div>`,
+  choices: [
+    { t: `Confine Brennan to the airlock module`, tags: ["Safe", "Short-handed"], fx: { c: -5 }, out: `Brennan doesn't resist. He just smiles. The crew works short-handed for the rest of the mission.`, next: () => has("mars") ? "m4" : "v5" },
+    { t: `Interrogate him and turn the hidden channel against Crane`, tags: () => ["Gamble", has("kowalski") ? "Kowalski bonus" : ""].filter(Boolean), risk: { base: () => .5 + (has("kowalski") ? .15 : 0), ok: { flag: "craneFooled", out: `Brennan cracks. "Crane will kill me." You make sure Crane gets a false position that sends Crane Ascendant toward the wrong landing site.`, clue: `Brennan confirms Hale placed him aboard on Victor Crane's orders.` }, bad: { fx: { c: -25 }, out: `Brennan breaks loose and wrecks the CO₂ scrubber before he's restrained. It takes four days to rebuild.` } }, next: () => has("mars") ? "m4" : "v5" },
+  ]
+},
+
+// ================= VENUS =================
 v1: {
   ch: "Venus · Design", title: "How do you live in a cloud?",
-  text: () => `<p>Breathable air is a lifting gas on Venus: a balloon full of ordinary nitrogen and oxygen floats at 54 km. The problem is everything else: sulfuric acid droplets and 300 km/h winds.</p>`,
+  text: () => `<p>On Venus, breathable air is a lifting gas. A balloon full of ordinary nitrogen and oxygen floats at 54 km. The problem is everything else: sulfuric acid droplets and 300 km/h winds.</p>`,
   choices: [
-    { t: "Rigid airship with a fluoropolymer acid shell", tags: ["Durable", "Costly"], fx: { f: -20, c: 10 }, flag: "rigid", out: "It looks like a 1930s zeppelin wrapped in Teflon. It will last.", next: "v2" },
-    { t: "Cluster of inflatable balloons", tags: ["Cheap", "Fragile"], fx: { f: -5 }, out: "Twelve redundant balloons. Lose a few and you still float. In theory.", next: "v2" },
-    { t: "Depot-launched heavy habitat with a full lab", req: () => has("depot"), tags: ["Needs depot", "+Tech"], fx: { f: -10, t: 2, c: 10 }, flag: "rigid", out: "Your orbital depot lets you launch something three times bigger. A real lab, floating in the clouds.", next: "v2" },
+    { t: `Rigid airship with a fluoropolymer acid shell`, tags: ["Durable", "Costly"], fx: { f: -20, c: 10 }, out: `It looks like a 1930s zeppelin wrapped in Teflon. It will last.`, next: "v2" },
+    { t: `A cluster of inflatable balloons`, tags: ["Cheap", "Fragile"], fx: { f: -5, c: -5 }, out: `Twelve redundant balloons. Lose a few and you still float. In theory.`, next: "v2" },
+    { t: `Depot-launched heavy habitat with a full lab`, req: () => has("depot"), tags: ["Needs depot", "+2 Tech"], fx: { f: -10, t: 2, c: 10 }, out: `Your orbital depot lets you launch something three times bigger: a real lab floating in the clouds.`, next: "v2" },
   ]
 },
 v2: {
   ch: "Venus · Entry", title: "Atmospheric entry at 11 km/s",
-  text: () => `<p>Venus's atmosphere is 90 times thicker than Earth's. Entry deceleration will peak around 8 g. After that, the habitat has to deploy and inflate in free fall.</p>`,
+  text: () => `<p>Venus's atmosphere is 90 times thicker than Earth's. Deceleration will peak around 8 g. After that, the habitat has to deploy and inflate in free fall.</p>`,
   choices: [
-    { t: "Steep, fast entry: less time in the heat", tags: ["High g"], risk: { base: () => .5 + S.t * .06, ok: { fx: { c: -5 }, out: "Eight-point-four g, and then the parachute. The habitat unfurls at 60 km and catches the air. You're floating." }, bad: { fx: { c: -30 }, out: "Peak load hits 11 g. A crew member blacks out and two balloon cells tear on deployment. You stabilize lower than planned, in hotter air." } }, next: "v3" },
-    { t: "Shallow skip entry: gentler but longer", tags: ["Tech-dependent"], risk: { base: () => .55 + S.t * .07, ok: { fx: { c: 5 }, out: "You skip off the upper atmosphere like a stone on water, then dive in gently. Smooth deployment." }, bad: { fx: { c: -15, f: -10 }, out: "The skip goes long and you burn reserve fuel to correct. Rough deployment, but everyone's okay." } }, next: "v3" },
+    { t: `Steep, fast entry: less time in the heat`, tags: ["High g"], risk: { base: .5, ok: { fx: { c: -5 }, out: `Peak load is 8.4 g, and then the parachute. The habitat unfurls at 60 km and catches the air. You're floating.` }, bad: { fx: { c: -30 }, out: `Peak load hits 11 g. A crew member blacks out, and two balloon cells tear during deployment.` } }, next: "v3" },
+    { t: `Shallow skip entry: gentler but longer`, tags: ["Tech-dependent"], risk: { base: .55, ok: { fx: { c: 5 }, out: `You skip off the upper atmosphere like a stone on water, then dive in gently. Smooth deployment.` }, bad: { fx: { c: -15, f: -10 }, out: `The skip runs long and you burn reserve fuel to correct. A rough deployment, but everyone's okay.` } }, next: "v3" },
   ]
 },
 v3: {
   ch: "Venus · The winds", title: "The target is on the far side",
-  text: () => `<p>You're floating at 54 km. Outside it's 28 °C and about 1 bar. Through acid haze you can see the cloud tops glowing yellow.</p><p>The beacon target is drifting too, on the other side of the planet. The superrotating winds carry everything around Venus about every 4 days.</p>`,
+  text: () => `<p>You're floating at 54 km. Outside it's 28 °C and about 1 bar. Through the acid haze you can see the cloud tops glowing yellow.</p><p>The beacon target is drifting too, on the other side of the planet. The winds carry everything around Venus about every 4 days.</p>`,
   choices: [
-    { t: "Burn propellant to chase it", tags: ["Fast", "Costly"], fx: { f: -15, c: -5 }, out: "Electric fans running at full power. It's expensive and the crew is exhausted, but you close the gap in 30 hours.", next: "v4" },
-    { t: "Change altitude and ride the winds", tags: ["Clever", "Tech-dependent"], risk: { base: () => .55 + S.t * .06 + (has("kowalski") ? .15 : 0), ok: { fx: { s: 10, t: 1 }, out: () => (has("kowalski") ? "Kowalski treats it like routing around weather: find the wind layer that's going where you need. " : "") + "You climb 2 km, catch a faster layer, and drift right up to it in 3 days without spending fuel." }, bad: { fx: { c: -20 }, out: "You drop too low into a downdraft. The hull reaches 70 °C before you claw back up. Then you have to chase it anyway." } }, next: "v4" },
+    { t: `Burn power to chase it`, tags: ["Fast", "Costly"], fx: { f: -15, c: -5 }, out: `The electric fans run at full power. It's expensive and the crew is exhausted, but you close the gap in 30 hours.`, next: "v4" },
+    { t: `Change altitude and ride the winds`, tags: () => ["Clever", has("kowalski") ? "Kowalski bonus" : "Tech-dependent"], risk: { base: () => .55 + S.t * .06 + (has("kowalski") ? .15 : 0), ok: { fx: { s: 10, t: 1 }, out: () => `${has("kowalski") ? "Kowalski treats it like routing around weather: find the wind layer that's going your way. " : ""}You climb 2 km, catch a faster layer, and drift right up to it in 3 days without spending any fuel.` }, bad: { fx: { c: -20 }, out: `You drop too low into a downdraft. The hull reaches 70 °C before you claw back up.` } }, next: "v4" },
   ]
 },
 v4: {
-  ch: "Venus · The cloud structure", title: "Something has been floating here for a very long time",
-  text: () => `<p>It comes out of the haze: a structure the size of a city block, made of the same black material as the Moon object. It holds altitude perfectly. It's been here longer than there have been humans.</p>
-<p>${has("decoded") ? "Okafor's math was right. The Moon object was a key. This is the lock. " : ""}Docked alongside it, you find a chamber. Inside is a tetrahedron, with a recess shaped for a human hand.</p>`,
+  ch: "Venus · Day 9", title: "Something alive",
+  text: () => `<p>The air sampler comes back with something impossible: <em>microbes</em>, drifting in the acid droplets, feeding on sulfur and sunlight. Life. Not from Earth.</p>`,
   choices: [
-    { t: "Activate it", tags: ["Unknown"], flag: "activate", fx: {}, next: "ending" },
-    { t: "Take samples, seal the chamber, and leave", tags: ["Cautious"], flag: "seal", fx: {}, next: "ending" },
-    { t: "Broadcast live to every nation before touching it", tags: ["Unity"], flag: "together", fx: { s: 10 }, next: "ending" },
+    { t: `Bring live samples into the habitat lab`, tags: ["+Science", "Contamination risk"], risk: { base: .5, ok: { fx: { t: 2, s: 10 }, out: `The lab confirms it: a completely separate origin of life, with a different chemistry. Biology textbooks become obsolete overnight.` }, bad: { fx: { c: -30, t: 1 }, out: `The microbes eat through a seal gasket. Three crew members get chemical burns before the lab is sealed.` } }, flag: "life", next: () => has("haleCaught") ? "v5" : "sab" },
+    { t: `Study them in a sealed external pod`, tags: ["Safe", "+Tech"], fx: { t: 1 }, flag: "life", out: `Slower science, but nobody gets hurt. The data alone is worth a Nobel.`, next: () => has("haleCaught") ? "v5" : "sab" },
+    { t: `Leave them alone: planetary protection`, tags: ["Principled"], fx: { s: -5, r: 10 }, out: `Some scientists are furious. The ULA publicly praises your restraint.`, next: () => has("haleCaught") ? "v5" : "sab" },
+  ]
+},
+v5: {
+  ch: "Venus · The cloud city", title: "Who built the beacons",
+  text: () => `<p>It comes out of the haze: a structure the size of a city block, made of the same black material as the Moon object, holding its altitude perfectly. It has been floating here longer than humans have existed.</p>
+<div class="twist">Inside, murals show Venus as a <em>blue world with oceans</em>, 700 million years ago. Then the runaway greenhouse. Its people built these cities as a last refuge, sent arks to Mars, and left a lighthouse on the Moon for whoever came next.<br><br>At the city's heart is a pod, still powered. Inside it, something is <em>breathing</em>.</div>
+${has("life") ? `<p>The microbes you found in the clouds weren't native. They're its life support, gone wild after 700 million years.</p>` : ""}`,
+  choices: [
+    { t: `Prepare the lab and document everything`, tags: ["+Tech"], fx: { t: 1, s: 10 }, out: `Every scan you take goes home. The last Venusian becomes the most-watched being in history.`, next: () => has("craneFooled") ? "v7" : "v6" },
+    { t: `Call the ULA: humanity should see this together`, tags: ["+ULA ties"], fx: { r: 25 }, out: () => S.r >= -20 ? `The ULA scrambles a probe and three of its scientists join your video feed. Marchand weeps on camera.` : `The ULA doesn't believe you at first. Then they see the feed.`, next: () => has("craneFooled") ? "v7" : "v6" },
+    { t: `Report to the President and await orders`, tags: () => [has("military") ? "Voss will want it" : "Chain of command"], fx: { f: 10, r: -10 }, flag: () => has("military") ? "classified" : null, out: () => has("military") ? `Voss's reply comes back in 9 minutes: "Secure it as a strategic asset." Your crew goes quiet.` : `The President's reply: "Do what you think is right. We trust you."`, next: () => has("craneFooled") ? "v7" : "v6" },
+  ]
+},
+v6: {
+  ch: "Venus · Uninvited", title: "Victor Crane, in person",
+  text: () => `<p>A second airship drops out of the clouds: <em>Crane Ascendant</em>. And Victor Crane is aboard himself, the first billionaire on another world.</p><p>"Director. My grandfather heard that pulse in 1972 and spent his life getting ready for this. That pod belongs to whoever has the will to take it. I'll pay your crew $200 million each to help me move it."</p>`,
+  choices: [
+    { t: `Lock his docking clamps with Hale's codes`, req: () => has("doubleagent"), tags: ["Double agent payoff"], fx: { s: 15 }, out: `Crane's docking clamps won't release. He drifts helplessly 300 meters away, screaming at his engineers, until his ship has to turn for home.`, next: "v7" },
+    { t: `Cut his tether line as he crosses`, tags: ["Dangerous"], risk: { base: .4, ok: { fx: { c: -5 }, out: `Crane's boarding line parts. He's reeled back into his airship, alive and furious, and the winds carry him away.` }, bad: { flag: "craneWon", out: `Crane's security team gets across first. They load the pod onto Crane Ascendant at gunpoint.`, next: "ending" } }, next: "v7" },
+    { t: `Put the ULA scientists on Crane's screen, live`, req: () => S.r >= 20 || has("savedULA"), tags: ["Needs ULA trust"], fx: { r: 10, s: 10 }, out: `Thirty-two nations watching live. Crane's board of directors removes him as CEO by video conference while he's still on Venus.`, next: "v7" },
+    { t: `Take the money`, tags: ["Sell out"], flag: "sold", out: `You tell your crew to help Crane's team move the pod.`, next: "ending" },
+  ]
+},
+v7: {
+  ch: "Venus · The heart", title: "The sleeper",
+  text: () => `<p>The pod's surface shows the countdown, nearly at zero. When it ends, the pod's power ends with it.</p><p>Inside, behind frosted crystal, a tall shape breathes slowly, once a minute. There's a recess shaped for a hand. ${has("decoded") ? "Okafor says it wants <em>many</em> hands." : ""}</p>`,
+  choices: [
+    { t: () => `${cmdr()} wakes it`, tags: ["America first"], flag: "activate", next: "ending" },
+    { t: `Let it sleep. Seal the city and study it.`, tags: ["Cautious"], flag: "seal", next: "ending" },
+    { t: `Broadcast to the whole world and wake it together`, tags: () => [S.r >= 20 ? "They're ready" : "Will they join?"], flag: "together", next: "ending" },
   ]
 },
 };
 
-// ---------- ENDINGS ----------
+// ================= ENDINGS =================
+const ENDINGS = [
+  ["crew", "Loss of Crew"], ["broke", "Program Cancelled"], ["defunded", "Congress Pulls the Plug"], ["fired", "Relieved of Command"],
+  ["sold", "Crane's Bargain"], ["monopoly", "The Crane Monopoly"], ["firstshot", "First Shot"], ["quarantine", "Quarantine"],
+  ["pax", "Pax Astra"], ["apart", "Hands Apart"], ["heirs", "Heirs of Two Worlds"], ["sleeper", "The Sleeper Wakes"],
+  ["wrong", "Wrong Answer"], ["silence", "The Sleeper's Silence"], ["watch", "The Long Watch"],
+];
+
 function endingFor() {
-  if (S.c <= 0) return { title: "Loss of crew", grade: "F", bad: true, text: "<p>The flag at Mission Control flies at half-mast. The investigation will take two years. The tetrahedron keeps pulsing every 11 hours, 6 minutes, 40 seconds, waiting for someone else.</p>" };
-  if (S.f <= 0) return { title: "Program cancelled", grade: "F", bad: true, text: "<p>The money runs out. The Office of Management and Budget zeros out the program in the next budget. You watch the ULA's next launch on television from your kitchen.</p>" };
-  if (S.s <= 10) return { title: "Congress pulls the plug", grade: "F", bad: true, text: "<p>Public support collapses. A rescission bill passes the House 312–118. The hardware goes into storage and the crew goes back to their old jobs.</p>" };
-  const place = has("mars") ? "Mars" : "Venus";
-  const unity = has("shared") || has("rescued") || has("jointmars") || has("together");
-  if (has("together") && unity) return { title: "Pax Astra", grade: "S", text: `<p>Both crews put their hands on the object together, live on every screen on Earth. The ${place} chamber lights up, and so do the Moon object and the far site. A third point appears on the map, past Neptune, and with it a message any mathematician can read: <em>"Welcome. Come together."</em></p><p>The space race ends that day. The program that replaces it has one budget and one flag.</p>` };
-  if (has("activate") && (has("decoded") || S.t >= 7)) return { title: "First Contact", grade: "A", text: `<p>Because you understood the key, the lock opens cleanly. The ${place} chamber unfolds into a library of physics written in light: propulsion, materials, medicine. The pulse stops. It's been answered.</p><p>${unity ? "You share it with the world, and history remembers that." : "Washington classifies most of it. The world finds out anyway, and it's complicated."}</p>` };
-  if (has("activate")) return { title: "Wrong answer", grade: "C", text: `<p>The object brightens, then goes dark. Every tetrahedron in the solar system stops pulsing at the same moment. Whatever it was waiting for, a hand alone wasn't enough.</p><p>Your crew comes home safe, with the most expensive question mark in history.</p>` };
-  if (has("seal")) return { title: "The long watch", grade: "B", text: `<p>You seal the chamber and set up a permanent research outpost at ${place}. Decades of careful study follow. ${S.l >= 0 ? "America got there first and played it safe." : "The ULA got there first but couldn't open it either."}</p><p>The pulse continues. Your grandkids may be the ones who answer it.</p>` };
-  return { title: "A new world", grade: "B", text: `<p>The crews stand side by side in the ${place} chamber. Nothing happens yet, but this is the first time in history people from every nation are waiting together.</p>` };
+  const p = planet();
+  const crane = !has("craneFooled") && !has("haleCaught") ? "Victor Crane" : "the investigators";
+  if (S.c <= 0) return { id: "crew", grade: "F", text: `<p>The flag at Mission Control flies at half-mast. The investigation will take two years. Far away, the tetrahedron keeps pulsing, waiting for someone else.</p>` };
+  if (S.f <= 0) return { id: "broke", grade: "F", text: `<p>The money runs out. The budget office zeroes out the program. You watch the ULA's next launch on television from your kitchen.</p>` };
+  if (S.s <= 10) return { id: "defunded", grade: "F", text: `<p>Public support collapses. A rescission bill passes the House 312–118. The hardware goes into storage and the crew goes back to their old jobs.</p>` };
+  if (has("fired")) return { id: "fired", grade: "F", text: `<p>Voss names a retired general as Flight Director. Six months later, ${S.x >= 2 ? "Crane Orbital wins the no-bid contract for the planetary mission" : "the program is folded into the Space Force"}.</p><p>You keep a cardboard mission patch on your desk at home. Somewhere on the Moon, the countdown keeps going without you.</p>` };
+  if (has("sold")) return { id: "sold", grade: "F", text: `<div class="twist">Crane's ship lifts off with the ${p === "Mars" ? "core" : "pod"}. Two days later your bank account shows $200 million. A week later the FBI freezes it. Crane told them everything. He needed someone to take the fall.</div><p>Crane Orbital patents the first alien technology in history. You watch the IPO from a federal courtroom.</p>` };
+  if (has("craneWon")) return { id: "monopoly", grade: "D", text: `<p>Crane Ascendant heads home with the ${p === "Mars" ? "core" : "sleeper"}. Within five years, Crane Orbital is worth more than most countries. The ${p === "Mars" ? "beacons go dark" : "sleeper never wakes"} in a Crane lab in Nevada.</p><p>Your crew comes home alive. History remembers the man who beat you.</p>` };
+  if (has("incident")) return { id: "firstshot", grade: "F", text: `<p>The interceptor misses Concordia II by 40 meters. It doesn't matter. Within hours, both sides are moving satellites. The first armed standoff in space lasts eleven months.</p><p>The countdown reaches zero while two crews sit in orbit pointing weapons at each other. Every beacon goes dark.</p>` };
+  if ((has("activate") || has("together")) && has("military") && S.r < 0) return { id: "quarantine", grade: "D", text: `<div class="twist">The ${p === "Mars" ? "chamber" : "pod"} brightens. Then it scans your ship: the weapons, the rules of engagement, the ULA ship holding back. A single message plays in every language on Earth at once: <em>"Not yet."</em></div><p>Every beacon in the solar system crumbles to dust. Whoever comes next will have to find their own way.</p>` };
+  if (has("together") && S.r >= 20) return { id: "pax", grade: "S", text: `<div class="twist">Hands from both crews press into the ${p === "Mars" ? "lock" : "pod"} together, live on every screen on Earth. The countdown stops at 00:00:07. It was never a deadline for getting there. <em>It was a test of whether you'd arrive together.</em></div><p>${p === "Venus" ? "The sleeper opens its eyes and speaks in the voice from the Apollo tapes" : "The Moon object, the chamber, and the cloud city on Venus all light up at once"}. A third point appears on the map, past Neptune, and with it a message any mathematician can read: <em>"Welcome, heirs. Follow."</em></p><p>The space race ends that day. The program that replaces it has one budget and many flags, and you're asked to run it.</p>` };
+  if (has("together")) return { id: "apart", grade: "C", text: `<p>You call the ULA crew in. They hesitate too long${has("claimed") ? ", still angry about Shackleton" : ""}${has("ignoredMayday") ? ", still remembering the mayday you didn't answer" : ""}. By the time Marchand's hand reaches the lock, the countdown has hit zero.</p><p>The ${p === "Mars" ? "chamber" : "pod"} goes dark a second before contact. So close.</p>` };
+  if (has("activate") && p === "Mars" && (has("decoded") || S.t >= 7)) return { id: "heirs", grade: "A", text: `<p>Because you understood the key, the lock opens cleanly. The chamber unfolds into a library written in light: propulsion, materials, medicine, and the full history of the people who lived on two worlds before us.</p><p>${has("classified") ? "Washington classifies most of it. It leaks within a year." : "You share it with the whole world."} Fusion-powered ships are flying within the decade.</p>` };
+  if (has("activate") && p === "Venus" && (has("decoded") || S.t >= 7 || S.r >= 0)) return { id: "sleeper", grade: "A", text: `<div class="twist">The sleeper wakes. It looks at ${cmdr()} for a long moment, then touches its own chest, then hers. It's the same gesture carved on the walls of the Moon object.</div><p>Its name, as best Okafor can render it, is <em>Aster</em>. It's the last of a people who lost two worlds and spent 700 million years waiting to warn someone how not to lose a third. It has a lot to teach about climate.</p>` };
+  if (has("activate")) return { id: p === "Mars" ? "wrong" : "silence", grade: "C", text: p === "Mars" ? `<p>The object brightens, then goes dark. Every beacon in the solar system stops pulsing at once. Whatever it was waiting for, one hand alone wasn't enough.</p><p>Your crew comes home safe, carrying the most expensive question mark in history.</p>` : `<p>The pod opens. The sleeper takes one breath of human air, looks at ${cmdr()} with something like sorrow, and stops breathing. The countdown had a reason: it needed more than one of you.</p>` };
+  return { id: "watch", grade: "B", text: `<p>You seal the ${p === "Mars" ? "chamber" : "city"} and set up a permanent research outpost at ${p}. The countdown reaches zero eight months later. The ${p === "Mars" ? "chamber" : "pod"} doesn't die. It goes into a deep standby that Okafor estimates will last ten thousand years.</p><p>Humanity gets a second chance, just not in your lifetime. Your crew is alive and the secret is safe. ${S.r >= 20 ? "The ULA builds the outpost with you." : "The ULA builds an outpost of its own next door."}</p>` };
 }
 
 function score() {
-  return Math.round(Math.max(0, S.c) * 1.2 + S.s + S.t * 8 + clamp(S.l, -60, 60) * .5 + Math.max(0, S.f) * .3);
+  return Math.round(Math.max(0, S.c) * 1.2 + S.s + S.t * 8 + clamp(S.l, -60, 60) * .4 + Math.max(0, S.f) * .3 + S.r * .4 + nClues() * 10);
 }
 
-// ---------- ENGINE ----------
+// ================= ENGINE =================
 const $ = id => document.getElementById(id);
-const val = (x) => typeof x === "function" ? x() : x;
+const val = x => typeof x === "function" ? x() : x;
 
+function setFlags(fl) {
+  fl = val(fl);
+  if (!fl) return;
+  (Array.isArray(fl) ? fl : [fl]).forEach(f => { if (f) S.flags[f] = true; });
+}
 function apply(fx) {
   fx = val(fx) || {};
   const d = {};
-  for (const k of Object.keys(fx)) {
-    S[k] += fx[k];
-    d[k] = fx[k];
-  }
-  S.s = clamp(S.s, 0, 100); S.c = clamp(S.c, 0, 100); S.t = clamp(S.t, 0, 10);
+  for (const k of Object.keys(fx)) { S[k] += fx[k]; d[k] = fx[k]; }
+  S.s = clamp(S.s, 0, 100); S.c = clamp(S.c, 0, 100); S.t = clamp(S.t, 0, 10); S.r = clamp(S.r, -100, 100);
   return d;
 }
-
 function oddsOf(risk) {
-  const base = val(risk.base);
-  return clamp(base + (risk.base === base ? S.t * .04 : 0), .05, .97);
+  const b = val(risk.base);
+  return clamp(typeof risk.base === "number" ? b + S.t * .04 : b, .05, .97);
 }
+const availableChoices = sc => sc.choices.filter(c => !c.req || c.req());
 
 function choose(i) {
   const sc = SC[S.scene];
   const ch = availableChoices(sc)[i];
-  let res = { fx: ch.fx, out: ch.out, flag: ch.flag, next: ch.next };
+  if (!ch) return;
+  let res = { fx: ch.fx, out: ch.out, next: ch.next, clue: ch.clue };
   let bad = false;
+  setFlags(ch.flag);
   if (ch.risk) {
     const ok = Math.random() < oddsOf(ch.risk);
     const r = ok ? ch.risk.ok : ch.risk.bad;
     bad = !ok;
-    res = { fx: r.fx, out: r.out, flag: r.flag || ch.flag, next: (!ok && ch.risk.badNext) || ch.next };
+    setFlags(r.flag);
+    res = { fx: r.fx, out: r.out, next: r.next || ch.next, clue: r.clue || ch.clue };
   }
-  if (res.flag) S.flags[res.flag] = true;
   const d = apply(res.fx);
-  S.log.push(`${val(sc.title)}: ${val(ch.t)}${ch.risk ? (bad ? " (failed)" : " (success)") : ""}`);
+  let clueNew = null;
+  if (res.clue && !S.clues.includes(res.clue)) { S.clues.push(res.clue); clueNew = res.clue; }
+  S.log.push(`${val(sc.title)}: ${stripTags(val(ch.t))}${ch.risk ? (bad ? " (failed)" : " (success)") : ""}`);
   let next = val(res.next);
   if (S.c <= 0 || S.f <= 0 || S.s <= 10) next = "ending";
-  S.outcome = { text: val(res.out) || "", d, bad };
+  S.outcome = { text: val(res.out) || "", d, bad, clue: !!clueNew };
   S.scene = next;
   save(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
-function availableChoices(sc) {
-  return sc.choices.filter(c => !c.req || c.req());
-}
+const stripTags = s => String(s).replace(/<[^>]+>/g, "");
 
 function telemetry() {
   const items = [
@@ -378,41 +533,55 @@ function telemetry() {
     ["c", S.c + "%", S.c / 100, S.c < 40],
     ["t", "LVL " + S.t, S.t / 10, false],
     ["l", leadTxt(S.l), clamp((S.l + 60) / 120, 0, 1), S.l < -20],
+    ["r", relTxt(S.r), (S.r + 100) / 200, S.r < -30],
   ];
   $("tm").innerHTML = items.map(([k, v, p, w]) => `<div class="tm${w ? " warn" : ""}" title="${LABEL[k]}"><div class="k">${LABEL[k]}</div><div class="v">${v}</div><div class="bar"><i style="width:${Math.round(p * 100)}%"></i></div></div>`).join("");
 }
 
 function outcomeHTML() {
-  const o = S.outcome; if (!o || (!o.text && !Object.keys(o.d).length)) return "";
-  const chips = Object.entries(o.d).filter(([, v]) => v).map(([k, v]) => {
-    const show = k === "f" ? `$${Math.abs(v)}B` : k === "l" ? `${Math.abs(v)}d` : k === "t" ? `${Math.abs(v)}` : `${Math.abs(v)}%`;
+  const o = S.outcome; if (!o || (!o.text && !Object.keys(o.d).length && !o.clue)) return "";
+  const chips = Object.entries(o.d).filter(([k, v]) => v && LABEL[k]).map(([k, v]) => {
+    const show = k === "f" ? `$${Math.abs(v)}B` : k === "l" ? `${Math.abs(v)}d` : (k === "t" || k === "r") ? `${Math.abs(v)}` : `${Math.abs(v)}%`;
     return `<span class="chip ${v > 0 ? "up" : "down"}">${v > 0 ? "▲" : "▼"} ${LABEL[k]} ${show}</span>`;
-  }).join("");
+  }).join("") + (o.clue ? `<span class="chip clue">+ Evidence filed</span>` : "");
   return `<div class="outcome${o.bad ? " bad" : ""}">${o.text}${chips ? `<div class="deltas">${chips}</div>` : ""}</div>`;
 }
+
+function getFound() { try { return JSON.parse(localStorage.getItem("shackleton-endings")) || []; } catch (e) { return []; } }
+function addFound(id) { const f = getFound(); if (!f.includes(id)) { f.push(id); try { localStorage.setItem("shackleton-endings", JSON.stringify(f)); } catch (e) {} } return f; }
 
 function render() {
   telemetry();
   $("log").innerHTML = S.log.map(l => `<li>${l}</li>`).join("") || "<li>No decisions yet.</li>";
+  $("case").innerHTML = S.clues.map(c => `<li>${c}</li>`).join("") || "<li>No evidence yet. Someone is working against you. Pay attention.</li>";
+  $("casesum").textContent = `Case file (${nClues()})`;
+  $("found").textContent = `Endings ${getFound().length}/${ENDINGS.length}`;
   const scr = $("screen");
   if (S.scene === "ending") {
     const e = endingFor();
-    const sc = score();
+    const found = addFound(e.id);
+    $("found").textContent = `Endings ${found.length}/${ENDINGS.length}`;
+    const name = ENDINGS.find(x => x[0] === e.id)[1];
+    let grade = e.grade;
+    const pyrrhic = S.c > 0 && S.c < 30 && "SAB".includes(grade);
+    if (pyrrhic) grade = { S: "A", A: "B", B: "C" }[grade];
+    const bad = "DF".includes(grade);
     scr.innerHTML = `<div class="fade wrap">${outcomeHTML()}
-      <div class="chapter">${e.bad ? "Mission terminated" : "Epilogue"}</div>
-      <h1>${e.title}</h1>
-      <div class="story">${e.text}</div>
-      <div class="scorecard"><div class="grade">${e.grade}</div><div><div class="tag">Mission rating</div><div style="font:600 1.4rem var(--f-mono)">${sc} pts</div><div style="color:var(--muted);font-size:.85rem">${S.log.length} decisions · ${has("mars") ? "Mars" : has("venus") ? "Venus" : "Moon"} campaign</div></div></div>
-      <p style="color:var(--muted);font-size:.9rem;margin:0">There are 6 endings. Try a different commander, the other planet, or a different call at the crater.</p>
+      <div class="chapter">${bad ? "Mission failed" : "Epilogue"}</div>
+      <h1>${name}</h1>
+      <div class="story">${e.text}${pyrrhic ? `<p>Your crew made it, but barely. ${S.c}% crew health. Two of them will never fly again.</p>` : ""}</div>
+      <div class="scorecard"><div class="grade${bad ? " f" : ""}">${grade}</div><div><div class="tag">Mission rating</div><div style="font:600 1.4rem var(--f-mono)">${score()} pts</div><div style="color:var(--muted);font-size:.85rem">${S.log.length} decisions · ${has("mars") ? "Mars" : has("venus") ? "Venus" : "Moon"} campaign · ${nClues()} evidence</div></div></div>
+      <div class="chapter">Endings discovered ${found.length}/${ENDINGS.length}</div>
+      <div class="endlist">${ENDINGS.map(([id, n]) => `<span class="${id === e.id ? "now" : found.includes(id) ? "got" : ""}">${found.includes(id) ? n : "???"}</span>`).join("")}</div>
+      <p style="color:var(--muted);font-size:.9rem;margin:0">Tip: different commanders unlock different choices. Evidence in your case file decides whether you can catch the traitor. ULA ties decide who stands with you at the end.</p>
       <div class="choices"><button class="choice primary" id="again" type="button">Fly again</button></div></div>`;
     $("again").onclick = restart;
-    $("logbox").open = true;
     return;
   }
   const sc = SC[S.scene];
   const chs = availableChoices(sc);
   scr.innerHTML = `<div class="fade wrap">${outcomeHTML()}
-    <div class="chapter">${sc.ch}</div>
+    <div class="chapter">${val(sc.ch)}</div>
     <h1>${val(sc.title)}</h1>
     <div class="story">${sc.text()}</div>
     <div class="choices">${chs.map((c, i) => {
@@ -423,13 +592,13 @@ function render() {
   scr.querySelectorAll(".choice").forEach(b => b.onclick = () => choose(+b.dataset.i));
 }
 
-function save() { try { localStorage.setItem("shackleton-save", JSON.stringify(S)); } catch (e) {} }
-function load() { try { const x = JSON.parse(localStorage.getItem("shackleton-save")); if (x && x.scene && (SC[x.scene] || x.scene === "ending")) return x; } catch (e) {} return null; }
-function restart() { S = fresh(); $("logbox").open = false; save(); render(); window.scrollTo({ top: 0 }); }
+function save() { try { localStorage.setItem("shackleton-save-v2", JSON.stringify(S)); } catch (e) {} }
+function load() { try { const x = JSON.parse(localStorage.getItem("shackleton-save-v2")); if (x && x.clues && (SC[x.scene] || x.scene === "ending")) return x; } catch (e) {} return null; }
+function restart() { S = fresh(); save(); render(); window.scrollTo({ top: 0 }); }
 
 $("restart").onclick = restart;
 window.claude?.hot?.snapshot?.(() => S);
-const start = (data) => { S = (data && data.scene) ? data : (load() || fresh()); render(); };
+const start = data => { S = (data && data.clues && (SC[data.scene] || data.scene === "ending")) ? data : (load() || fresh()); render(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 })();
 </script>
