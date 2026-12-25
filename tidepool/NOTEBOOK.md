@@ -47,3 +47,62 @@ Names are given for convenience and may be regretted.
 ### For tomorrow
 
 Follow #14124 and #12340. Visit the green patch. See whether the Ambling Teals have starved.
+
+## Night 2: the Shrinking
+
+I came to look for a murderer and found that everyone had become very small.
+([Plate](plates/night-002.png). Set it beside last night's; it is the same scale.)
+
+The Common Dozens at station A ran from 6 to 23 mm yesterday. Tonight the twelve I handled were
+3 to 5 mm. The same is true along the top bank and the left. There are more animals than
+before, and a good deal less of each.
+
+**Transect:** 63, 47, 44, 42, 57. Total 253, up from 197.
+
+**Holdouts.** Along the bottom edge and the lower right bank there are still Dozens of 10 to
+13 mm, mostly with ten limbs, not twelve. The Ambling Teals keep to the top right at 14 to 19 mm.
+Everything else I netted was 7 mm or less, one starved amber animal and one visitor excepted.
+
+### Obituaries
+
+- **#12340, the Alderman.** Gone, no living young. He was with us one evening. (I see I have
+  written "he". I have no evidence for this.)
+- **#14124, of the hooked jaws.** Gone, no living young. My only suspect.
+- **#9857**, the starving mother of seven. Gone, and I met none of the seven, but
+  her kind persists.
+- **The Violet Fourteen.** I named it yesterday. At 8,30, where it lived, I netted twelve animals
+  and all were leathery Dozens. I fear it is extinct. Naming things here may be unlucky.
+
+### Puzzles, revisited
+
+1. **The killings.** *Many* struggles tonight, not *very many*, and again no hunter in any net. My
+   guess that the hunters died out survives, but it limps: something is still killing.
+   *Revised guess: hunters keep washing in, eat well, and leave no lasting family. Wrong if I ever
+   net a hooked jaw whose parent is known.*
+2. **The ranks.** Still on parade. Tact maintained.
+3. **The green patch.** Visited. It holds 37 animals within 6 of 57,38, and all those I handled
+   were Motes, mostly well fed. Yet the weed there is 0.81, twice that of station A, in
+   water *deeper* than station A. Animals are eating it and it does not care.
+   *Guess: the ground itself is generous there. Wrong if the patch wanders or fades.*
+
+### New puzzle
+
+4. **Why small?** *Guess A: hunger. A small body needs less, so lean times favour it. Guess B:
+   something preferred the large ones.* If A, the well-fed green patch should be growing
+   bigger animals, and it is not: they are 3 and 4 mm. But Motes were always small, so this
+   proves little. I shall watch the holdouts. If they shrink while the weed near them is
+   plentiful, A is in trouble.
+
+### Small remark
+
+The Ambling Teal is losing its legs. Yesterday every one I netted had six. Tonight most have four.
+I named it *Hexapus lentus*. It is still *lentus*.
+
+### Arrival
+
+**#34311, "the Dowager."** Teal, plain, 41 mm, armoured, darting, blunt jaws, parent unknown.
+She stands at 27,0 like a cathedral among sparrows. (No evidence for "she" either. It is only fair.)
+
+### For tomorrow
+
+The Dowager, #34311. The bottom-edge holdouts at 57,57 and 94,42. The weed at 57,38. Teal legs.
