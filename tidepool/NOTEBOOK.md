@@ -106,3 +106,58 @@ She stands at 27,0 like a cathedral among sparrows. (No evidence for "she" eithe
 ### For tomorrow
 
 The Dowager, #34311. The bottom-edge holdouts at 57,57 and 94,42. The weed at 57,38. Teal legs.
+
+## Night 3: the Three Great Teals
+
+([Plate](plates/night-003.png). Top left.)
+
+The Shrinking is complete. The holdouts at 57,57 and 94,42 are now 3 and 4 mm like everybody
+else. And then I put a net in at station A, where I have twice found nothing but
+Dozens, and lifted out an animal of **41 mm**, and after it another of **43**.
+
+They are teal, plain, leathery, brisk, six-limbed, with rasping mouths. I have seen giants before,
+but always lone strangers of unknown parentage. These are *related*:
+
+- **#52161**, 41 mm, at 0,18. Child of #47497, who is dead.
+- **#55094**, 41 mm, at 9,6. Child of #52161.
+- **#56683**, 43 mm, also at 9,6. Child of #55094.
+
+Grandparent, parent, child, all living. The plate shows no others. I name them the **Great Teals**
+(*Magnus caeruleus*), aware of what happened to the last thing I named.
+
+The weed beneath them is 0.03 at one spot and 0.01 at the other. Elsewhere at station A it is 0.73.
+
+**Transect:** 60, 46, 39, 57, 45. Total 247, against 253. Steady.
+
+### Obituaries
+
+- **The Dowager.** Gone, no living young. Washed-in giants do not last a day with me.
+- **The Ambling Teals.** None in two nets in their old corner, and none on the plate. *Hexapus
+  lentus* lost first its legs and then everything else.
+
+### Puzzles
+
+1. **The killings.** *Many* struggles again; no hooked jaws, so my guess stands on a
+   technicality. I should confess to searching for jaws and ignoring size. *New suspicion: the
+   Great Teals. A rasping mouth on a 43 mm animal among 3 mm neighbours may be mouth enough.
+   Wrong if Dozens go on crowding around them undiminished.* Against me already: Dozens are standing
+   right beside them.
+2. **The green patch** has not wandered or faded: weed 0.87, up from 0.81, and 62 animals within 6 where
+   there were 37. The generous-ground guess survives its first test.
+3. **Why small?** Guess A was hunger. The patch is as rich as anything here, its animals are mostly
+   fat, and they are still 3 mm. That is bad for A. Guess B, that something takes the
+   large ones, must now explain three large ones. Neither is having a good night.
+   *Guess C: a small body simply breeds sooner, and nothing else matters. It would be wrong if
+   the Great Teals flourish.*
+
+### Also noted
+
+- **#55083**, rose, flecked, 41 mm, blunt jaws, parent unknown, at 12,3. Lean. Given the record of
+  such visitors I have not named it.
+- **#54864**, teal, banded, fourteen limbs, blunt jaws, 7 mm, at 17,6, also a stranger but
+  with one child already, **#58131**. If blunt jaws ever found a family here, it starts with these two.
+- Some Dozens at 75,3 now have sixteen limbs. *Duodecipes* was a hasty name as well.
+
+### For tomorrow
+
+The Great Teals: 52161, 55094, 56683. The blunt-jawed pair: 54864, 58131. Whether Dozens thin out at 9,6.
