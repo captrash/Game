@@ -161,3 +161,60 @@ The weed beneath them is 0.03 at one spot and 0.01 at the other. Elsewhere at st
 ### For tomorrow
 
 The Great Teals: 52161, 55094, 56683. The blunt-jawed pair: 54864, 58131. Whether Dozens thin out at 9,6.
+
+## Night 4: they take turns
+
+The Great Teals are dead, all three, with no living young that I can find. So are the rose stranger and
+both blunt-jawed animals. There is not one large creature in the [plate](plates/night-004.png).
+I have now named a species and lost it by the next visit twice. I will try to stop.
+
+Then something good happened, and it was in the numbers.
+
+### A discovery
+
+Animals are numbered in order of birth. I noticed the newest animals in the green patch were all plain,
+while at station A the newest were all marked (spotted, flecked or banded). So I netted across the whole
+pool and sorted 704 different animals by birth number:
+
+| Born | Plain | Marked |
+|---|---:|---:|
+| 77,600 to 78,399 | 0 | 46 |
+| 78,400 to 78,799 | 41 | 3 |
+| 78,800 to 79,999 | 5 | 105 |
+| 80,000 to 80,399 | 34 | 7 |
+| 80,400 to 81,599 | 9 | 266 |
+| 81,600 to 81,999 | 110 | 9 |
+
+They **take turns**. A burst of plain births, then a long run of marked ones, then plain again, three
+times over. The pool looks like one crowd and is really two shifts.
+
+*Guess: day and night. One people feeds and breeds in the light, the other in the dark. My instruments do
+not show the hour, so I cannot yet say which is which. Wrong if the turns do not keep up tomorrow, or if
+their rhythm proves uneven.* A tidal clock would explain it too, and I have no means yet of telling the
+two apart.
+
+This may also explain how Motes and Dozens share one small pool without either finishing off the other.
+
+### The other puzzles
+
+1. **The killings.** *Many* struggles, and now I am properly stuck. Of 704 animals, every one has a rasping
+   mouth and none is over 5 mm. The Great Teals may have killed before they died, so they are not
+   cleared, but the noise is no quieter for their absence. *New suspicion, which I dislike: it is the
+   small ones. Some rasping mouths rasp more than weed.* I do not yet know how to test this.
+2. **The green patch** holds 71 animals within 6 of 57,38 (37, then 62, then 71). The weed there has
+   dipped for the first time, from 0.87 to 0.70.
+3. **Why small?** Guess C, that small bodies breed sooner, said it would be wrong if the Great Teals flourished.
+   They did not. C is ahead, mostly by outliving its rivals.
+
+**Transect:** 56, 32, 55, 77, 62. Total 282, the most yet.
+
+### Also noted
+
+- The top right corner, 94,4, has a depth of 0.01, the thickest weed I have measured (0.92), and no animals at
+  all. A banquet, and nobody comes. *Guess: it dries out at low tide.*
+- A dense crowd at 13,57: 34 animals, most of them plain, teal and ten-limbed.
+- Slate-blue animals are gathering in the green patch, all fat, all eight-limbed. I am not naming them.
+
+### For tomorrow
+
+Repeat the birth-number count. See who, if anyone, dares the dry corner. Watch the slate-blues.
