@@ -218,3 +218,55 @@ This may also explain how Motes and Dozens share one small pool without either f
 ### For tomorrow
 
 Repeat the birth-number count. See who, if anyone, dares the dry corner. Watch the slate-blues.
+
+## Night 5: a monster, and it is starving
+
+Wedged into the extreme top left corner of the [plate](plates/night-005.png), at 0,0:
+
+**#104892.** Violet, banded, ten limbs, 37 mm, darting, with **great shearing jaws**. Parent unknown. In
+five nights I had never seen such jaws. At last, a proper hunter.
+
+She is starved. And I think I see why. I drew thirteen animals from the water around her, and
+**the other twelve are all armoured.** They are 3 to 6 mm, plain, mostly fat, and grazing at her feet.
+She has washed up at the one address in the pool where everyone wears a tin suit.
+
+*Guess: armour turns jaws. Wrong if she is fat tomorrow and the corner is empty.*
+The corner has clearly had cause to dress this way, so perhaps she is not the first to land there.
+
+### The two shifts: confirmed
+
+The Sweep is now a small instrument of its own (`sweep.py`), and it took 612 animals tonight.
+The turns kept up. Plain births peak near 101,900, then 103,300, then 105,000, with long marked runs between.
+Last night's peaks were near 78,600, 80,200 and 81,800. The beat is about 1,600 births, both nights.
+
+Better, the shifts can be told apart by their stomachs. Share of each that was sound or fat when I looked:
+
+| | Night 4 | Night 5 |
+|---|---:|---:|
+| Plain | 77% | 76% |
+| Marked | 24% | 23% |
+
+I always arrive at the end of a plain burst, when plain animals are full and marked ones hungry. So I have only
+ever seen this pool at one hour of its day. I have been calling it "the pool" when I should say
+"the pool at that hour". *Whether the hour is noon or midnight I still cannot say, nor rule out the tide.*
+
+### Puzzles
+
+1. **The killings.** *Many* again. #104892 is too recent to answer for five nights of it. She was
+   born to this pool about 300 births before I arrived. My suspicion of the small ones stands, untested.
+2. **The green patch.** 79 animals within 6 of 57,38, and weed 0.54. The run is 37, 62, 71, 79 animals
+   against weed of 0.81, 0.87, 0.70, 0.54. It cared after all. *Guess: the crowd is
+   about to overshoot, and numbers there will fall. Wrong if they pass 90.*
+3. **The dry corner.** One marked animal within 5 of 94,4, but at 90,6, on the doorstep. The weed is still 0.92.
+
+**Transect:** 43, 26, 50, 70, 68. Total 257.
+
+### Confession
+
+I pulled a net up too sharply and the instrument threw an error, showing me two lines of its workings. They
+only concerned how the net picks animals. I looked away.
+
+### For tomorrow
+
+#104892 and her armoured neighbours. The count at the green patch. Whether size returns: the armoured kin of
+#103370, near 11,3, are 7 mm, which in this pool now counts as strapping.
