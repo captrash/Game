@@ -270,3 +270,60 @@ only concerned how the net picks animals. I looked away.
 
 #104892 and her armoured neighbours. The count at the green patch. Whether size returns: the armoured kin of
 #103370, near 11,3, are 7 mm, which in this pool now counts as strapping.
+
+## Night 6: the hour has moved
+
+*Very many* struggles tonight, the loudest since the first night. ([Plate](plates/night-006.png).)
+
+The monster, **#104892**, is gone, with no living young. Her neighbours are thriving: fifteen animals within 4 of 1,1,
+and all twelve that I handled are armoured, and mostly fat. I said my guess would be wrong if she were fat and the
+corner empty. Neither came to pass. *Armour turns jaws* stands, though a hunter who starves alone proves
+little; she might have starved anywhere.
+
+### A correction, and a better clock
+
+Last night I wrote that I "always arrive at the end of a plain burst, when plain animals are full and marked ones
+hungry". Always lasted one day.
+
+Share sound or fat when I looked:
+
+| | Night 4 | Night 5 | Night 6 |
+|---|---:|---:|---:|
+| Plain | 77% | 76% | 72% |
+| Marked | 24% | 23% | **78%** |
+
+Tonight both are well fed. And among the very latest births, numbered 129,200 and up, marked animals lead 33
+to 24. I have walked in on the **change of shift**: plain animals finishing, marked ones just begun.
+
+The beat holds underneath. Plain bursts begin near 125,600, then 127,200, then 128,800, still some 1,600 births apart. What moved was
+me. A night must not hold a whole number of the pool's days, so I arrive a little later in its day each time.
+
+This is excellent news. If I wait, I shall see every hour.
+*Prediction for tomorrow: I arrive further into the marked shift. Marked animals fed, plain ones going
+hungry, the newest births nearly all marked. Wrong if I find plain births leading again.*
+
+### The Armoured Quarter
+
+The Sweep took 690 animals, 35 of them armoured. **All 35 were in the top left**, none further right than x=33 or further down than
+y=12. All are plain. Several now have only two limbs. Nobody armoured lives anywhere else that I could find.
+
+I have also looked back at where strangers of unknown parentage turn up: 16,3; 42,3; 27,0; 12,3; 17,6; 0,0. Tonight's is **#129225**, green,
+spotted, four-limbed, 25 mm, at 58,0. Every one is at the top edge. *Guess: that is where the sea comes in over the lip, and it leans left.
+The armour stands where the hunters land. Wrong if strangers start appearing elsewhere, or if armour spreads
+to where they do not.*
+
+### Puzzles
+
+1. **The killings.** Loudest in five nights, and of 690 animals not one is over 6 mm or has any but a rasping
+   mouth. Either every hunter dies before I arrive, or I am looking straight at them.
+2. **The green patch.** 73 animals, down from 79; weed steady at 0.53. I guessed the numbers would fall, and they did, by six.
+   I shall not be claiming that as a triumph.
+3. **The dry corner.** Taken! Three marked animals within 5 of 94,4, among them **#128627**, sixteen limbs, with
+   a child, #129313, beside it. The weed is 0.91 and they have it to themselves. My guess that it dries out at low tide may
+   yet be explained to them the hard way.
+
+**Transect:** 57, 44, 45, 81, 78. Total 305, a record.
+
+### For tomorrow
+
+The prediction. The pioneers of the dry corner, #128627 and #129313. The visitor, #129225.
