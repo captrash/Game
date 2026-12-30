@@ -327,3 +327,52 @@ to where they do not.*
 ### For tomorrow
 
 The prediction. The pioneers of the dry corner, #128627 and #129313. The visitor, #129225.
+
+## Night 7: a small suspect
+
+([Plate](plates/night-007.png).) *Very many* struggles again. I may have caught someone.
+
+**#153981.** Rust-coloured, spotted, naked, twelve limbs, **4 mm**, at 2,45. In every respect a Dozen, except that it
+has **blunt jaws**, where every other small animal I have handled lately has a rasping mouth.
+
+And its parent is known. #151309 is alive two paces away, 5 mm, rust, spotted, fat, with a perfectly
+ordinary rasping mouth. Real jaws have been *born* here, to a grazer, in a pool where I had
+supposed that jaws only wash in.
+
+So jaws can grow in the family, by degrees, and "rasping mouth" is likely a broad heading with room
+under it for some bad characters. *Guess: the killers are Dozens of the rust-coloured sort, with mouths a little worse than their
+neighbours'. Wrong if the rust family dwindles while the struggles stay loud, or if no more jaws appear among them.* It is one
+animal. I once built a species on less, and we know how that went.
+
+### The prediction: right
+
+I foretold marked animals fed, plain ones going hungry, and the newest births nearly all marked. Of
+the births from 154,000 on, **199 were marked and 7 plain**. Marked animals are 77% well fed; plain have slipped
+from 72% to 63%. The hour is moving as I thought, and I am now inside the marked shift.
+*Next: plain animals hungrier still, unless I have come right round to their turn again.*
+
+### The top edge
+
+Three newcomers of unknown parentage, all large, all at or near the top edge as before:
+
+- **#154089**, 43 mm, rose, fourteen limbs, **hooked jaws**, at 3,3. Lean, and standing among six animals who are all
+  armoured. The second hunter in three nights to land in the tin-suit district.
+- **#153018**, 25 mm, green, eight limbs, creeping, fat. It already has a child its own size, **#154045**, beside it.
+- **#153880**, 26 mm, amber, two limbs, blunt jaws, at 76,0. This spoils my remark that the lip "leans left".
+  Top edge, yes. Left, not reliably.
+
+### Puzzles
+
+- **The Armoured Quarter** thins: 15 in the Sweep, down from 35, still nowhere but the top left. They have turned from olive to
+  amber since yesterday. I do not know why they should fall while guarded so well.
+- **The dry corner** is a settlement. Eleven animals within 5 of 94,4, all marked, nearly all fat. The pioneers #128627 and
+  #129313 are gone. The weed has begun to fall, 0.91 to 0.84. I guessed the place dried out; if so, nobody has
+  told them. *Guess weakened.*
+- **The green patch:** 63 animals, after 79 and 73. Weed 0.49. So the fall was real after all, though the weed has not recovered.
+  A few there now reach 6 and 7 mm.
+
+**Transect:** 74, 49, 71, 72, 53. Total 319, a record again.
+
+### For tomorrow
+
+The rust family around 2,45, and #153981 above all. #154089, if it lasts. The settlers of the dry corner.
