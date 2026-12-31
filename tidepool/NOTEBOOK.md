@@ -376,3 +376,55 @@ Three newcomers of unknown parentage, all large, all at or near the top edge as 
 ### For tomorrow
 
 The rust family around 2,45, and #153981 above all. #154089, if it lasts. The settlers of the dry corner.
+
+## Night 8: the Clan
+
+Yesterday I found one small animal with real jaws and told myself not to get excited. It is dead tonight.
+Tonight I netted the left bank from top to bottom and found **fifty-four more**. ([Plate](plates/night-008.png).)
+
+- All are marked. All but two are naked. Most have twelve limbs. In outline they are Dozens.
+- Every one has blunt jaws, and every one has a known parent. For 37 of the 54, that parent was in the same catch and also jawed.
+- They average 4.1 mm where their rasping, marked neighbours average 3.1. The largest two, #177165 and its child
+  #179744, are 8 mm.
+- They live in two quarters: mostly on the lower left, from about y=40 down, and a second set of ten in the top left.
+- They eat about as well as their neighbours: 69% sound or fat, against 78%.
+
+This is a people, not an accident. I will call them **the Clan** and give them no Latin until they have survived a
+week of my acquaintance.
+
+### The killings: a case, not yet a conviction
+
+*Very many* struggles for the third night running, and now a settled population of animals with the tools for it.
+*Guess: the Clan does much of the present killing.* What I lack is a witness. Blunt jaws may still be
+used on weed. And the Clan cannot answer for the early nights unless something with a milder mouth was already at it.
+*Wrong if the Clan grows and the noise falls, or the Clan vanishes and the noise stays.*
+
+On my last guess, that the *rust-coloured* are to blame: rust animals fell from 36 in the Sweep to 11, and the Clan is
+mostly amber and olive. I had the mouth right and the coat wrong.
+
+### A retraction
+
+On Night 2 I wrote that hunters wash in and leave no lasting family, and that I would be wrong "if I ever net
+a hooked jaw whose parent is known". Here is **#178744**: hooked jaws, 19 mm, two limbs, fat, at 14,19, child of
+#177516. A stranger of just the same build, #177389, is near by at 21,22, also fat. I am wrong, by my own terms. It is probably
+two or three generations deep, which is what the Great Teals managed.
+
+### The clock
+
+Prediction upheld again. Plain animals are hungrier: well fed 77, 76, 72, 63, and now **48%**. Marked hold at 77%. Nearly
+all of the newest births are marked. If the marked run is as long as it looks, I shall see the plain
+shift begin within a few nights.
+
+### Shorter notes
+
+- **The Armoured Quarter** is in trouble. Seven within 4 of 1,1, where there were fifteen, and all seven lean or starved. The hour may
+  explain the hunger, as they are plain. It does not explain the empty places.
+- **The dry corner:** nine settlers, mostly fat. Weed 0.92 at first, then 0.84, now **0.57**. The banquet is being eaten.
+- **The green patch:** 51 animals within 6 of 57,38, after 79, 73 and 63. Weed 0.50.
+- **#154089**, the hooked-jawed giant, and every other newcomer of last night: gone.
+
+**Transect:** 83, 59, 61, 83, 87. Total 373, the third record in a row.
+
+### For tomorrow
+
+Count the Clan again, the same way: the left bank, x below 12. Hooked pair #178744 and #177389. The armoured.
