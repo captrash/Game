@@ -428,3 +428,61 @@ shift begin within a few nights.
 ### For tomorrow
 
 Count the Clan again, the same way: the left bank, x below 12. Hooked pair #178744 and #177389. The armoured.
+
+## Night 9: the Clan grows, and the Pack
+
+*Very many* struggles, the fourth night running. I no longer wonder where they come from.
+([Plate](plates/night-009.png). Look at the left bank, then at the three dark knots above it.)
+
+I have made last night's count into an instrument, `jaws.py`, so that it can be repeated fairly. It tells me there
+are now **two** peoples with jaws.
+
+### The Clan
+
+Blunt jaws on the left bank, netted the same way: 54 last night, **91** tonight. Across the whole pool, 114. They have
+kept to the lower left and are creeping along the bottom. They are also getting *bigger*. Last night the largest was 8 mm; tonight
+several are 12 to 15. Look at the plate: you can see them, amber and rust, without being told where.
+Many have gone from twelve limbs to eight.
+
+So size has returned to the pool, and it came back attached to a mouth. Weed-eaters here are still 3 mm.
+*Guess: small bodies suit grazing and larger ones suit eating grazers. Wrong if the Clan shrinks back, or if grazers
+start growing without jaws.*
+
+### The Pack
+
+The dark knots are something else. Slate-blue to violet, **plain**, 8 to 10 mm, thin-shelled, with ten or twelve limbs, and **great
+shearing jaws**. I had met such jaws once before, on a lone starving giant. Here are nineteen that I have
+handled, in three tight groups: at 0,18; at 10,15; and at 25,12. They stand practically on top of one another,
+and most of them are sound or fat. Every one has a known parent, and nearly all trace to each other.
+
+None of this was here last night, when the Jaw Count found only blunt mouths and one strange hooked pair. I do
+not know who founded them.
+
+*Guess: these are true hunters, where the Clan are perhaps part-timers, and they will either spread fast or eat themselves out of a
+home.* I note that #104892's line cannot be theirs; she left no living young.
+
+### The case of the killings
+
+Two armed nations, and four loud nights. I call the *present* killings solved, pending surprises. The early nights, when I
+found no jaws at all, stay open. I still have not seen the deed done, as I only ever arrive afterwards. That is
+a limit of the hobby.
+
+### The clock
+
+Plain animals well fed: 77, 76, 72, 63, 48, now **33%**. The last plain burst began near 204,800, and the beat is 1,600, so the next is due near
+206,400. I left at about 206,300.
+*Prediction: tomorrow I shall find plain births leading again, and plain animals better fed than tonight. Wrong if marked
+births still lead.*
+
+### Shorter notes
+
+- **Transect:** 128, 79, 75, 79, 96. Total **457**, from 373. One pass over the whole pool handled 1,798 different animals.
+- **The Armoured Quarter** rallies: fourteen within 4 of 1,1, and some now *flecked*, which I had never seen on armour. No
+  jawed animal was caught above y=10 on the left. The tin suits hold the corner.
+- **The green patch:** 38 animals, from a peak of 79. Weed 0.38, and falling along with them. My generous-ground guess looks poorer.
+- **The dry corner:** eight animals. Weed back up, 0.57 to 0.72.
+- All four animals I meant to revisit are dead, as usual.
+
+### For tomorrow
+
+`jaws.py all`. Whether the Pack has spread, split or starved. The shift prediction.

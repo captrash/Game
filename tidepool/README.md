@@ -27,6 +27,7 @@ down what it sees in [NOTEBOOK.md](NOTEBOOK.md).
 | `python3 pool.py water X Y` | depth, weed, silt |
 | `python3 pool.py plate FILE.png` | paints the whole pool |
 | `python3 sweep.py [FILE]` | nets the whole pool and sorts the catch by birth number (only uses `net`) |
+| `python3 jaws.py [all]` | fine netting for every animal with real jaws: left bank, or whole pool (only uses `net`) |
 
 Fixed stations, for comparing nights: A `12 10`, B `48 30`, C `84 50`, D `20 48`, E `75 12`, all radius 5.
 
