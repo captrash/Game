@@ -486,3 +486,57 @@ births still lead.*
 ### For tomorrow
 
 `jaws.py all`. Whether the Pack has spread, split or starved. The shift prediction.
+
+## Night 10: the Pack did not last the night
+
+*Very many* struggles. ([Plate](plates/night-010.png).)
+
+I ran the Jaw Count over the whole pool, 1,877 different animals, looking for the Pack: shearing jaws, slate-blue, last seen in three
+knots, twenty strong and mostly well fed.
+
+Not one. Where the knots stood, at 0,18 and 10,15 and 25,12, there are ordinary little animals, and the weed is at
+0.01 or less. I guessed they would "either spread fast or eat themselves out of a home", and they chose the second, or something did
+it for them. The best-armed animals I have seen here lasted one evening.
+
+### The Clan: fewer, and enormous
+
+Blunt jaws across the pool: 114 last night, **79** tonight. But look at the lower left of the plate. They average 9.9 mm,
+and on the left bank the big ones run from 12 to **20 mm**, mostly rust-red, ten-limbed, flecked and now often leathery. Two
+nights ago 8 mm was the record.
+
+They no longer look like one people:
+
+- **The Reds**, left bank: 56, including all the large ones.
+- **The small jaws**: sixteen along the bottom middle, 3 to 5 mm, rust and spotted, mostly fourteen-limbed by the look of them; and
+  seven in the top left at 3 mm.
+
+*Guess on size stands, and looks better: jaws and bulk go together. But the small jaws are still small. Perhaps one has to
+be big only where other jaws are big. Wrong if the bottom-middle group stays small with Reds among them.*
+
+### The prediction: wrong
+
+I said plain births would be leading again and plain animals would be better fed. Marked births still led, 83 to 0 among the very
+newest, and plain animals are hungrier yet: 77, 76, 72, 63, 48, 33, now **28%**.
+
+I think I see my mistake. I was telling time by counting births, and assumed 1,600 to a day. But the pool is fuller, so a
+day now holds more births. The last two plain bursts began about 1,500 and then 1,750 apart. My clock runs on the thing it
+is supposed to measure.
+*So, the same prediction again, one night late: plain births leading tomorrow. If I am wrong twice, the slow-drift idea needs
+rebuilding and not patching.*
+
+### The plain are losing
+
+Something larger shows in the same count. Plain animals are 282 of 1,877. Last night they were 397 of the 1,664 without jaws.
+The green patch, once their stronghold, holds 19 within 6 of 57,38, from a peak of 79, and its weed is 0.26.
+The Motes were the second family I ever named. *Guess: the marked are crowding them out by eating
+the weed down through a long shift, and it may end in the plain people's extinction.* Wrong if they recover when their hour comes round.
+
+### Shorter notes
+
+- **The dry corner** is empty. No animals within 5 of 94,4. *Guess: a very low tide, at last.*
+- **Armour:** 25 animals, all plain, all along the top left. I said some were flecked last night. Tonight none is.
+- **Transect:** 116, 84, 84, 80, 98. Total 462, against 457.
+
+### For tomorrow
+
+The shift, again. The Reds. How many plain animals are left.
